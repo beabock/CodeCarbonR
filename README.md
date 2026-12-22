@@ -76,6 +76,11 @@ assumed.
 
 ## Learn more
 
+To get a rough number before you run anything, the
+[energy calculator](https://beabock.github.io/CodeCarbonR/calculator/)
+estimates energy use and emissions from hardware, runtime and location
+using codecarbon's method.
+
 The [quickstart vignette](https://beabock.github.io/CodeCarbonR/articles/quickstart.html)
 is a five-minute walkthrough covering setup, tracking a block of code, and
 reading the result. See `comparison/coverage_matrix.md` in the repository

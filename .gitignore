@@ -18,5 +18,6 @@ comparison/**/*.md
 !comparison/coverage_matrix.md
 hpc/monsoon/logs/
 docs
-pkgdown
+/pkgdown/*
+!/pkgdown/assets/
 /*.log
