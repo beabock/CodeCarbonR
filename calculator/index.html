@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Estimate the electricity use and carbon emissions of a computational analysis with CodeCarbon's method, then measure real runs from R with CodeCarbonR.">
+<title>CodeCarbonR energy calculator</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#dff1f7,#06222e);--ink:light-dark(#06222e,#dff1f7);--panel:light-dark(#ffffff,#0b3242);--line:light-dark(#b9dbe6,#1d4a5c);--soft:light-dark(#3d5f6c,#9cc3d1);--hot:#ff2e7e;--hot-ink:light-dark(#c4004f,#ff7aab);--cpu:light-dark(#06222e,#dff1f7);--ram:light-dark(#5f8fa0,#6aa3b6);--gpu:#ff2e7e;--pue:light-dark(#a9cbd7,#2e5a6b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;font-weight:700;line-height:1.05;margin:0}
+h1{font-size:clamp(32px,5vw,48px)}
+h2{font-size:clamp(24px,3.2vw,34px);margin-bottom:12px}
+h3{font-size:19px;font-weight:500;margin:0 0 8px}
+a{color:var(--hot-ink)}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header.band{padding-bottom:12px}
+header p{max-width:66ch;margin:12px 0 0;color:var(--soft)}
+.app{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:24px;align-items:start}
+@media(max-width:860px){.app{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--panel);border-radius:14px;padding:clamp(16px,2.5vw,28px)}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+button{font:inherit;cursor:pointer}
+.chip{min-height:44px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink)}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+fieldset{border:0;border-top:1px solid var(--line);margin:0;padding:16px 0 6px}
+legend{font-family:"Space Grotesk",sans-serif;font-weight:500;font-size:18px;padding:0 8px 0 0}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin:10px 0}
+label{display:block;font-size:14px;color:var(--soft);margin-bottom:4px}
+input,select{width:100%;min-height:44px;font:16px Inter,sans-serif;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+input[type=range]{padding:0;border:0;background:none;accent-color:var(--hot)}
+input[type=checkbox]{width:auto;min-height:0;accent-color:var(--hot)}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+.check{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--soft);margin:6px 0}
+.hint{font-size:13px;color:var(--soft);margin:4px 0 0}
+.sugg{display:grid;gap:4px;margin-top:6px}
+.sugg button{text-align:left;min-height:40px;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font-size:14px;display:flex;justify-content:space-between;gap:8px}
+.sugg button span{color:var(--soft)}
+.res{position:sticky;top:16px}
+@media(max-width:860px){.res{position:static}}
+.big{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.fig .n{font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:clamp(34px,5vw,54px);line-height:1}
+.fig .u{font-size:15px;color:var(--soft)}
+.fig.co2 .n{color:var(--hot-ink)}
+.power{margin:18px 0 6px;font-size:15px;color:var(--soft)}
+.stack{display:flex;height:22px;border-radius:6px;overflow:hidden;background:var(--line)}
+.stack i{display:block;height:100%}
+.keys{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--soft);margin-top:6px}
+.keys b{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.cmp{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:10px}
+.cmp li:nth-child(4){margin-top:8px}
+.cmp li{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:baseline;border-top:1px solid var(--line);padding-top:10px}
+.cmp strong{font-family:"Space Grotesk",sans-serif;font-size:22px;font-weight:700;white-space:nowrap}
+.grids{margin-top:22px}
+.bar{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) auto;gap:10px;align-items:center;font-size:14px;margin:6px 0}
+.bar .t{background:var(--line);border-radius:4px;height:14px;overflow:hidden}
+.bar .t i{display:block;height:100%;background:var(--soft);border-radius:4px}
+.bar.me{font-weight:600}.bar.me .t i{background:var(--hot)}
+.bar .v{white-space:nowrap;font-variant-numeric:tabular-nums}
+.deep{background:var(--ink);color:var(--bg)}
+.deep .soft,.deep p{color:color-mix(in srgb,var(--bg) 82%,var(--ink))}
+.deep a{color:light-dark(#ff7aab,#c4004f)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px 36px}
+.formula{font-family:"Space Grotesk",sans-serif;font-size:clamp(17px,2.2vw,22px);line-height:1.35;margin:6px 0 18px}
+.deep p{margin:0 0 10px}
+pre{overflow-x:auto;background:var(--panel);border-radius:10px;padding:14px 16px;margin:0;font:14px/1.5 ui-monospace,Menlo,Consolas,monospace}
+code{overflow-wrap:anywhere}
+.code{position:relative;margin:10px 0 18px}
+.copy{position:absolute;top:8px;right:8px;min-height:36px;padding:4px 12px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:13px}
+.src{padding-left:1.2em;margin:0}
+.src li{margin-bottom:8px}
+.tag{font-size:12px;font-weight:600;color:var(--hot-ink);border:1px solid currentColor;border-radius:4px;padding:0 5px;margin-left:4px;white-space:nowrap}
+footer{font-size:14px;color:var(--soft)}
+@media(prefers-reduced-motion:no-preference){.stack i,.bar .t i{transition:width .25s}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+<h1>How much energy does your analysis use?</h1>
+<p>Pick the hardware, the runtime and where it runs. This calculator follows CodeCarbon's estimation method, the engine behind the <a href="../">CodeCarbonR</a> R package, so you can report energy next to accuracy and runtime.</p>
+</div></header>
+
+<main>
+<section class="band" style="padding-top:12px"><div class="wrap app">
+<form class="panel" id="f" autocomplete="off">
+<div class="presets" id="presets" role="group" aria-label="Example setups"></div>
+<p class="hint" style="margin:-8px 0 12px">Example setups to start from. Change any field.</p>
+
+<fieldset><legend>Processor</legend>
+<label for="cpu_q">CPU model (searches CodeCarbon's list of 4,900+ CPUs)</label>
+<input id="cpu_q" type="search" placeholder="e.g. Xeon Gold 6248, EPYC 7742, Apple M2">
+<div class="sugg" id="sugg"></div>
+<div class="row">
+<div><label for="cpu_tdp">Rated power, TDP (W)</label><input id="cpu_tdp" type="number" min="1" step="1" inputmode="decimal"></div>
+<div><label for="cpu_n">Number of CPUs (sockets)</label><input id="cpu_n" type="number" min="1" step="1" inputmode="numeric"></div>
+</div>
+<label for="cpu_mode">How hard is it working?</label>
+<select id="cpu_mode">
+<option value="const">Not sure: use half of TDP (CodeCarbon's constant mode)</option>
+<option value="load">I know the average CPU load</option>
+</select>
+<div id="loadbox" hidden>
+<label for="cpu_load" style="margin-top:10px">Average CPU load: <span id="cpu_load_v"></span>%</label>
+<input id="cpu_load" type="range" min="0" max="100" step="5">
+</div>
+</fieldset>
+
+<fieldset><legend>Memory</legend>
+<div class="row">
+<div><label for="ram_gb">RAM (GB)</label><input id="ram_gb" type="number" min="1" step="1" inputmode="decimal"></div>
+<div style="align-self:end"><label class="check"><input id="arm" type="checkbox"> ARM chip, such as Apple silicon</label></div>
+</div>
+</fieldset>
+
+<fieldset><legend>GPUs</legend>
+<div class="row">
+<div><label for="gpu_m">GPU model</label><select id="gpu_m"></select></div>
+<div><label for="gpu_n">Number of GPUs</label><input id="gpu_n" type="number" min="0" step="1" inputmode="numeric"></div>
+</div>
+<div class="row" id="gpubox">
+<div><label for="gpu_w">Rated power per GPU (W)</label><input id="gpu_w" type="number" min="0" step="1" inputmode="decimal"></div>
+<div><label for="gpu_u">Average GPU load: <span id="gpu_u_v"></span>% <span class="tag">assumption</span></label><input id="gpu_u" type="range" min="0" max="100" step="5"></div>
+</div>
+</fieldset>
+
+<fieldset><legend>Runtime</legend>
+<div class="row">
+<div><label for="hrs">Hours</label><input id="hrs" type="number" min="0" step="0.25" inputmode="decimal"></div>
+<div><label for="runs">Times run</label><input id="runs" type="number" min="1" step="1" inputmode="numeric"></div>
+</div>
+<p class="hint">Count reruns, parameter sweeps and cross-validation folds in "times run".</p>
+</fieldset>
+
+<fieldset><legend>Where it runs</legend>
+<label for="loc">Country or cloud region</label>
+<select id="loc"></select>
+<label for="pue" style="margin-top:10px">Data center overhead, PUE</label>
+<select id="pue">
+<option value="1">1.0: no overhead counted (CodeCarbon's default, fine for a laptop)</option>
+<option value="1.54">1.54: industry average data center (Uptime Institute, 2025)</option>
+<option value="custom">Enter my facility's PUE</option>
+</select>
+<div id="puebox" hidden><label for="pue_c" style="margin-top:10px">PUE</label><input id="pue_c" type="number" min="1" step="0.01" inputmode="decimal"></div>
+</fieldset>
+</form>
+
+<aside class="panel res" aria-live="polite">
+<div class="big">
+<div class="fig"><div class="n" id="o_kwh">0</div><div class="u" id="o_kwh_u">kWh of electricity</div></div>
+<div class="fig co2"><div class="n" id="o_co2">0</div><div class="u" id="o_co2_u">CO2 equivalent</div></div>
+</div>
+<p class="power" id="o_pw"></p>
+<div class="stack" id="o_stack"></div>
+<div class="keys" id="o_keys"></div>
+<ul class="cmp" id="o_cmp"></ul>
+<div class="grids">
+<h3>The same job on other grids</h3>
+<div id="o_grids"></div>
+<p class="hint">National averages from CodeCarbon's data. Where it runs can matter as much as how long it runs.</p>
+</div>
+</aside>
+</div></section>
+
+<section class="band deep" id="method"><div class="wrap">
+<h2>How the estimate works</h2>
+<p class="formula">emissions = (CPU + RAM + GPU power) × hours × PUE × carbon intensity</p>
+<div class="cols">
+<div><h3>CPU</h3><p>Power comes from the chip's rated TDP in CodeCarbon's CPU table. Without a measured load, CodeCarbon assumes half of TDP. With a load, it uses its whole-machine curve: TDP × (0.1 + 0.9 × load³), so an idle CPU still draws 10% of TDP. If a CPU isn't in the table, CodeCarbon falls back to 85 W.</p></div>
+<div><h3>Memory</h3><p>CodeCarbon guesses the number of memory sticks (DIMMs) from total RAM, then counts 5 W per stick on x86 and 1.5 W on ARM, with less per stick past four, eight and sixteen. The floor is 10 W on x86 and 3 W on ARM. CodeCarbon's docs note that the 5 W figure has no published source.</p></div>
+<div><h3>GPU</h3><p>CodeCarbon doesn't estimate GPUs: it reads real power from NVIDIA's NVML or AMD's tools. Here, GPU power is the datasheet's maximum power times the load you set, which is this page's own assumption. At 100% it's an upper bound.</p></div>
+<div><h3>Grid and overhead</h3><p>Carbon intensity is the country's grid average from CodeCarbon's energy mix file (Our World in Data, using Ember lifecycle figures), or Google Cloud's published value for a region. CodeCarbon itself uses state or province data in the US, Canada and a few other countries, so a real run there may differ. PUE adds cooling and building overhead.</p></div>
+</div>
+</div></section>
+
+<section class="band" id="measure"><div class="wrap">
+<h2>Measure your own run instead</h2>
+<p style="max-width:66ch">An estimate is a starting point. CodeCarbonR tracks the actual run from R, reading hardware counters where the machine allows it, and tells you whether it measured or estimated the CPU.</p>
+<div class="cols">
+<div>
+<h3>Install and set up once</h3>
+<div class="code"><button class="copy" type="button">Copy</button><pre><code>install.packages("CodeCarbonR")
+library(CodeCarbonR)
+setup_carbon_tracker()</code></pre></div>
+<p class="hint">setup_carbon_tracker() installs Python's codecarbon in its own conda environment, after asking.</p>
+</div>
+<div>
+<h3>Track a block of code</h3>
+<div class="code"><button class="copy" type="button">Copy</button><pre><code>result &lt;- with_emissions_tracked(
+  {
+    Sys.sleep(2)
+    sum(1:1e7)
+  },
+  country_iso_code = "USA"
+)
+
+result
+result$result</code></pre></div>
+</div>
+<div>
+<h3>Track a longer workflow</h3>
+<div class="code"><button class="copy" type="button">Copy</button><pre><code>tracker &lt;- carbon_tracker(country_iso_code = "USA")
+tracker$start()
+# ... code to measure ...
+tracker$stop()</code></pre></div>
+<p class="hint">Set country_iso_code every time: codecarbon otherwise falls back to a world average without saying so. list_carbon_tracker_countries() lists the codes.</p>
+</div>
+</div>
+<p>Package: <a href="../">CodeCarbonR documentation</a> · <a href="https://doi.org/10.32614/CRAN.package.CodeCarbonR">CRAN</a> · <a href="https://github.com/beabock/CodeCarbonR">GitHub</a></p>
+</div></section>
+
+<section class="band" id="sources" style="padding-top:0"><div class="wrap">
+<h2>Sources</h2>
+<ol class="src">
+<li>CodeCarbon methodology, latest docs: PUE default, CPU constant and load formulas, 85 W fallback, RAM rules, 475 g/kWh world default. <a href="https://docs.codecarbon.io/latest/explanation/methodology/">docs.codecarbon.io</a></li>
+<li>CodeCarbon 3.3.3 data files: cpu_power.csv (CPU TDPs), global_energy_mix.json (country carbon intensity, mostly 2025), cloud/impact.csv (Google Cloud regions). Read Dec 22, 2026. <a href="https://github.com/mlco2/codecarbon">github.com/mlco2/codecarbon</a></li>
+<li>NVIDIA datasheets for maximum GPU power: <a href="https://nvidia.com/content/dam/en-zz/Solutions/Data-Center/a100/pdf/nvidia-a100-datasheet-us-nvidia-1758950-r4-web.pdf">A100</a>, <a href="https://www.nvidia.com/en-us/data-center/h100/">H100</a>, <a href="https://images.nvidia.com/content/technologies/volta/pdf/tesla-volta-v100-datasheet-letter-fnl-web.pdf">V100</a>, <a href="https://nvidia.com/content/dam/en-zz/Solutions/Data-Center/tesla-t4/t4-tensor-core-product-brief.pdf">T4</a>, L4 (72 W, NVIDIA L4 datasheet).</li>
+<li>Uptime Institute Global Data Center Survey 2025: weighted average annual PUE of 1.54. <a href="https://datacenter.uptimeinstitute.com/rs/711-RIA-145/images/2025.Annual.Survey.Report.pdf?version=0">uptimeinstitute.com</a></li>
+<li>US EPA: a typical passenger vehicle emits about 400 g of CO2 per mile. <a href="https://www.epa.gov/greenvehicles/greenhouse-gas-emissions-typical-passenger-vehicle">epa.gov</a></li>
+<li>US EIA: an average US home used 10,791 kWh of electricity in 2022. <a href="https://www.eia.gov/tools/FAQs/faq.php?id=97&amp;t=3">eia.gov</a></li>
+<li>Poore, J. and Nemecek, T. (2018). Reducing food's environmental impacts through producers and consumers. Science 360: 987 to 992. Mean lifecycle emissions per kg of food: beef from a beef herd 99.48 kg CO2e, dark chocolate 46.65 kg CO2e. Footprints vary widely between farms, and beef from dairy herds averages 33.3 kg CO2e. Via <a href="https://ourworldindata.org/grapher/ghg-per-kg-poore">Our World in Data</a>.</li>
+<li>US EPA Greenhouse Gas Equivalencies Calculator: 12.4 g CO2 per smartphone charged. <a href="https://www.epa.gov/energy/ghg-equivalencies-calculator-calculations-and-references">epa.gov</a></li>
+<li>IEA: about 36 g CO2 per hour of streaming video, a 2019 global average that depends heavily on device, network and grid. <a href="https://www.iea.org/commentaries/the-carbon-footprint-of-streaming-video-fact-checking-the-headlines">iea.org</a></li>
+<li>The 10 W LED bulb comparison is simple arithmetic for scale <span class="tag">assumption</span></li>
+</ol>
+</div></section>
+</main>
+
+<footer class="band" style="padding-top:0"><div class="wrap">
+<p>Estimates only. Real draw depends on the workload, cooling and the hour of day on the grid. Part of the <a href="../">CodeCarbonR</a> documentation.</p>
+</div></footer>
+
+<script src="data.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const GPUS=[
+ ["none","No GPU",0],
+ ["a100s","NVIDIA A100 SXM (40 or 80 GB)",400],
+ ["a100p80","NVIDIA A100 80GB PCIe",300],
+ ["a100p40","NVIDIA A100 40GB PCIe",250],
+ ["h100s","NVIDIA H100 SXM",700],
+ ["h100n","NVIDIA H100 NVL (top of 350 to 400 W)",400],
+ ["v100s","NVIDIA V100 SXM2",300],
+ ["v100p","NVIDIA V100 PCIe",250],
+ ["l4","NVIDIA L4",72],
+ ["t4","NVIDIA T4",70],
+ ["custom","Other: enter watts",0]
+];
+const PRESETS=[
+ {name:"Laptop R session",cpu_q:"Apple M2",cpu_tdp:22,cpu_n:1,cpu_mode:"const",cpu_load:50,ram_gb:16,arm:true,gpu_m:"none",gpu_n:0,gpu_w:0,gpu_u:100,hrs:2,runs:1,loc:"c:USA",pue:"1"},
+ {name:"Cluster node overnight",cpu_q:"Intel Xeon Gold 6248",cpu_tdp:150,cpu_n:2,cpu_mode:"load",cpu_load:80,ram_gb:384,arm:false,gpu_m:"none",gpu_n:0,gpu_w:0,gpu_u:100,hrs:12,runs:1,loc:"c:USA",pue:"1.54"},
+ {name:"GPU model training",cpu_q:"AMD EPYC 7742",cpu_tdp:225,cpu_n:2,cpu_mode:"const",cpu_load:50,ram_gb:512,arm:false,gpu_m:"a100s",gpu_n:4,gpu_w:400,gpu_u:100,hrs:24,runs:1,loc:"c:USA",pue:"1.54"},
+ {name:"Parameter sweep in the cloud",cpu_q:"AMD EPYC 7543",cpu_tdp:225,cpu_n:1,cpu_mode:"load",cpu_load:90,ram_gb:64,arm:false,gpu_m:"none",gpu_n:0,gpu_w:0,gpu_u:100,hrs:1.5,runs:50,loc:"g:us-central1",pue:"1"}
+];
+const COMPARE=["NOR","FRA","SWE","BRA","GBR","USA","CHN","IND","ZAF"];
+const EPA_G_PER_MILE=400, EIA_HOME_KWH=10791, WORLD=475;
+const STEAK_KG=0.227*99.48, CHOC_KG=0.1*46.65, PHONE_KG=0.0124, STREAM_KG=0.036;
+
+// location options
+const ci={};
+let lo='<option value="w">World average (CodeCarbon default), 475 g/kWh</option><optgroup label="Countries">';
+for(const [n,k,v,y] of COUNTRIES){ci["c:"+k]={name:n,v,y};lo+=`<option value="c:${k}">${n}, ${Math.round(v)} g/kWh</option>`}
+lo+='</optgroup><optgroup label="Google Cloud regions">';
+for(const [r,c,v] of GCP){ci["g:"+r]={name:`${r} (${c})`,v};lo+=`<option value="g:${r}">${r}, ${c}, ${v} g/kWh</option>`}
+lo+='</optgroup>';
+$("loc").innerHTML=lo;ci.w={name:"World average",v:WORLD};
+$("gpu_m").innerHTML=GPUS.map(g=>`<option value="${g[0]}">${g[1]}${g[2]?`, ${g[2]} W`:""}</option>`).join("");
+$("presets").innerHTML=PRESETS.map((p,i)=>`<button type="button" class="chip" data-i="${i}" aria-pressed="false">${p.name}</button>`).join("");
+
+// CPU list (CodeCarbon cpu_power.csv), loaded beside the page
+let CPUS=[["Apple M2",22],["Intel Xeon Gold 6248",150],["AMD EPYC 7742",225],["AMD EPYC 7543",225]];
+fetch("cpu_power.csv").then(r=>r.ok?r.text():"").then(t=>{
+ const rows=t.trim().split(/\r?\n/).slice(1).map(l=>{const i=l.lastIndexOf(",");return [l.slice(0,i).trim(),parseFloat(l.slice(i+1))]}).filter(r=>r[0]&&r[1]>0);
+ if(rows.length)CPUS=rows;
+}).catch(()=>{});
+
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function suggest(){
+ const q=$("cpu_q").value.trim().toLowerCase();const box=$("sugg");
+ if(q.length<2){box.innerHTML="";return}
+ const words=q.split(/\s+/);
+ const hits=CPUS.filter(c=>{const n=c[0].toLowerCase();return words.every(w=>n.includes(w))}).slice(0,6);
+ const exact=hits.length===1&&hits[0][0].toLowerCase()===q;
+ box.innerHTML=exact?"":hits.length?hits.map((c,i)=>`<button type="button" data-k="${i}">${esc(c[0])}<span>${c[1]} W</span></button>`).join(""):`<p class="hint">Not in CodeCarbon's list. CodeCarbon would use 85 W; enter the TDP if you know it.</p>`;
+ box._hits=hits;
+}
+$("sugg").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const c=$("sugg")._hits[+b.dataset.k];$("cpu_q").value=c[0];$("cpu_tdp").value=c[1];$("arm").checked=/^apple /i.test(c[0]);$("sugg").innerHTML="";calc()});
+$("cpu_q").addEventListener("input",suggest);
+
+function dimms(gb){
+ if(gb<=2)return 1;if(gb<=16)return 2;if(gb<=32)return 4;if(gb<=64)return 4;if(gb<=128)return 8;
+ for(const s of [128,64,32,16,8,4])if(s<=gb/8)return Math.min(Math.ceil(gb/s),32);
+ return 8;
+}
+function ramW(gb,arm){
+ const b=arm?1.5:5,min=arm?3:b*2,n=dimms(gb);let p;
+ if(n<=4)p=b*n;else if(n<=8)p=b*4+b*.9*(n-4);else if(n<=16)p=b*4+b*.9*4+b*.8*(n-8);else p=b*4+b*.9*4+b*.8*8+b*.7*(n-16);
+ return Math.max(min,p);
+}
+const num=(id,d=0)=>{const v=parseFloat($(id).value);return isFinite(v)&&v>=0?v:d};
+function fmtE(kwh){
+ if(kwh<1)return [ +(kwh*1000).toPrecision(3)+"", "Wh of electricity"];
+ if(kwh<1000)return [ +kwh.toPrecision(3)+"", "kWh of electricity"];
+ return [ +(kwh/1000).toPrecision(3)+"", "MWh of electricity"];
+}
+function fmtC(kg){
+ if(kg<1)return [ +(kg*1000).toPrecision(3)+"", "g CO2 equivalent"];
+ if(kg<1000)return [ +kg.toPrecision(3)+"", "kg CO2 equivalent"];
+ return [ +(kg/1000).toPrecision(3)+"", "tonnes CO2 equivalent"];
+}
+const nice=x=>x>=100?Math.round(x).toLocaleString("en-US"):x>=1?(+x.toPrecision(2)).toLocaleString("en-US"):+x.toPrecision(2)+"";
+function kgTxt(kg){const [n,u]=fmtC(kg);return n+" "+u.split(" ")[0]}
+
+function calc(){
+ const mode=$("cpu_mode").value;$("loadbox").hidden=mode!=="load";
+ $("puebox").hidden=$("pue").value!=="custom";
+ $("cpu_load_v").textContent=$("cpu_load").value;$("gpu_u_v").textContent=$("gpu_u").value;
+ const gm=$("gpu_m").value;$("gpubox").hidden=gm==="none";
+ const tdp=num("cpu_tdp",85)||85, cn=Math.max(1,num("cpu_n",1));
+ const load=num("cpu_load",50)/100;
+ const pc=cn*tdp*(mode==="load"?0.1+0.9*(load**3):0.5);
+ const pr=ramW(Math.max(1,num("ram_gb",8)),$("arm").checked);
+ const gn=gm==="none"?0:num("gpu_n",0), pg=gn*num("gpu_w",0)*num("gpu_u",100)/100;
+ const hrs=num("hrs",0), runs=Math.max(1,num("runs",1));
+ const pue=$("pue").value==="custom"?Math.max(1,num("pue_c",1)):parseFloat($("pue").value);
+ const it=pc+pr+pg, kwh=it*pue*hrs*runs/1000;
+ const loc=ci[$("loc").value]||ci.w, kg=kwh*loc.v/1000;
+ const [en,eu]=fmtE(kwh),[cn2,cu]=fmtC(kg);
+ $("o_kwh").textContent=en;$("o_kwh_u").textContent=eu;$("o_co2").textContent=cn2;$("o_co2_u").textContent=cu;
+ $("o_pw").textContent=`${Math.round(it*pue).toLocaleString("en-US")} W while running · ${(+(hrs*runs).toPrecision(4)).toLocaleString("en-US")} hours in total · ${Math.round(loc.v)} g CO2e per kWh`;
+ const parts=[["CPU",pc,"var(--cpu)"],["Memory",pr,"var(--ram)"],["GPU",pg,"var(--gpu)"],["Overhead (PUE)",it*(pue-1),"var(--pue)"]].filter(p=>p[1]>0.0001);
+ const tot=parts.reduce((s,p)=>s+p[1],0)||1;
+ $("o_stack").innerHTML=parts.map(p=>`<i style="width:${p[1]/tot*100}%;background:${p[2]}" title="${p[0]}"></i>`).join("");
+ $("o_keys").innerHTML=parts.map(p=>`<span><b style="background:${p[2]}"></b>${p[0]} ${Math.round(p[1]/tot*100)}%</span>`).join("");
+ const miles=kg*1000/EPA_G_PER_MILE, home=kwh/EIA_HOME_KWH*365, bulb=kwh/0.01;
+ $("o_cmp").innerHTML=[
+  [nice(miles),"miles",`of driving a typical passenger car (EPA, 400 g CO2 per mile)`],
+  [nice(home),"days",`of electricity for an average US home (EIA)`],
+  [nice(bulb),"hours",`of a 10 W LED bulb`],
+  [nice(kg/STEAK_KG),"half-pound beef steaks",`from beef-herd cattle (Poore and Nemecek)`],
+  [nice(kg/CHOC_KG),"dark chocolate bars",`of 100 g each (Poore and Nemecek)`],
+  [nice(kg/PHONE_KG),"phone charges",`(EPA, 12.4 g CO2 per charge)`],
+  [nice(kg/STREAM_KG),"hours",`of streaming video (IEA, 36 g CO2 per hour)`]
+ ].map(c=>`<li><strong>${c[0]}</strong><span>${c[1]} ${c[2]}</span></li>`).join("");
+ const list=COMPARE.map(k=>({k:"c:"+k,name:ci["c:"+k].name,v:ci["c:"+k].v}));
+ if(!list.some(x=>x.k===$("loc").value))list.push({k:$("loc").value,name:loc.name,v:loc.v});
+ list.sort((a,b)=>a.v-b.v);const mx=Math.max(...list.map(x=>x.v));
+ $("o_grids").innerHTML=list.map(x=>`<div class="bar${x.k===$("loc").value?" me":""}"><span>${esc(x.name)}</span><span class="t"><i style="width:${x.v/mx*100}%"></i></span><span class="v">${kgTxt(kwh*x.v/1000)}</span></div>`).join("");
+ for(const b of document.querySelectorAll(".chip"))b.setAttribute("aria-pressed",String(b===activeChip));
+}
+let activeChip=null;
+function applyPreset(i){
+ const p=PRESETS[i];
+ for(const [k,v] of Object.entries(p)){if(k==="name")continue;const e=$(k);if(!e)continue;if(e.type==="checkbox")e.checked=v;else e.value=v}
+ if($("pue").value==="custom")$("pue_c").value=1.2;
+ $("sugg").innerHTML="";activeChip=document.querySelector(`.chip[data-i="${i}"]`);calc();
+}
+$("presets").addEventListener("click",e=>{const b=e.target.closest(".chip");if(b)applyPreset(+b.dataset.i)});
+$("gpu_m").addEventListener("change",()=>{const g=GPUS.find(x=>x[0]===$("gpu_m").value);if(g[0]!=="custom")$("gpu_w").value=g[2];if(g[0]!=="none"&&num("gpu_n",0)<1)$("gpu_n").value=1;calc()});
+$("f").addEventListener("input",e=>{if(e.isTrusted)activeChip=null;calc()});
+$("f").addEventListener("change",()=>calc());
+$("f").addEventListener("submit",e=>e.preventDefault());
+for(const b of document.querySelectorAll(".copy"))b.addEventListener("click",async()=>{
+ const t=b.nextElementSibling.textContent;
+ try{await navigator.clipboard.writeText(t);b.textContent="Copied"}catch(err){b.textContent="Select and copy"}
+ setTimeout(()=>b.textContent="Copy",1800);
+});
+if(!$("pue_c").value)$("pue_c").value=1.2;
+applyPreset(2);
+addEventListener("load",calc);
+}
+</script>
+</body>
+</html>
