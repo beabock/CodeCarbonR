@@ -55,6 +55,7 @@ input[type=checkbox]{width:auto;min-height:0;accent-color:var(--hot)}
 .keys{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--soft);margin-top:6px}
 .keys b{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
 .cmp{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:10px}
+.cmp li:nth-child(4){margin-top:8px}
 .cmp li{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:baseline;border-top:1px solid var(--line);padding-top:10px}
 .cmp strong{font-family:"Space Grotesk",sans-serif;font-size:22px;font-weight:700;white-space:nowrap}
 .grids{margin-top:22px}
@@ -223,6 +224,9 @@ tracker$stop()</code></pre></div>
 <li>Uptime Institute Global Data Center Survey 2025: weighted average annual PUE of 1.54. <a href="https://datacenter.uptimeinstitute.com/rs/711-RIA-145/images/2025.Annual.Survey.Report.pdf?version=0">uptimeinstitute.com</a></li>
 <li>US EPA: a typical passenger vehicle emits about 400 g of CO2 per mile. <a href="https://www.epa.gov/greenvehicles/greenhouse-gas-emissions-typical-passenger-vehicle">epa.gov</a></li>
 <li>US EIA: an average US home used 10,791 kWh of electricity in 2022. <a href="https://www.eia.gov/tools/FAQs/faq.php?id=97&amp;t=3">eia.gov</a></li>
+<li>Poore, J. and Nemecek, T. (2018). Reducing food's environmental impacts through producers and consumers. Science 360: 987 to 992. Mean lifecycle emissions per kg of food: beef from a beef herd 99.48 kg CO2e, dark chocolate 46.65 kg CO2e. Footprints vary widely between farms, and beef from dairy herds averages 33.3 kg CO2e. Via <a href="https://ourworldindata.org/grapher/ghg-per-kg-poore">Our World in Data</a>.</li>
+<li>US EPA Greenhouse Gas Equivalencies Calculator: 12.4 g CO2 per smartphone charged. <a href="https://www.epa.gov/energy/ghg-equivalencies-calculator-calculations-and-references">epa.gov</a></li>
+<li>IEA: about 36 g CO2 per hour of streaming video, a 2019 global average that depends heavily on device, network and grid. <a href="https://www.iea.org/commentaries/the-carbon-footprint-of-streaming-video-fact-checking-the-headlines">iea.org</a></li>
 <li>The 10 W LED bulb comparison is simple arithmetic for scale <span class="tag">assumption</span></li>
 </ol>
 </div></section>
@@ -257,6 +261,7 @@ const PRESETS=[
 ];
 const COMPARE=["NOR","FRA","SWE","BRA","GBR","USA","CHN","IND","ZAF"];
 const EPA_G_PER_MILE=400, EIA_HOME_KWH=10791, WORLD=475;
+const STEAK_KG=0.227*99.48, CHOC_KG=0.1*46.65, PHONE_KG=0.0124, STREAM_KG=0.036;
 
 // location options
 const ci={};
@@ -338,7 +343,11 @@ function calc(){
  $("o_cmp").innerHTML=[
   [nice(miles),"miles",`of driving a typical passenger car (EPA, 400 g CO2 per mile)`],
   [nice(home),"days",`of electricity for an average US home (EIA)`],
-  [nice(bulb),"hours",`of a 10 W LED bulb`]
+  [nice(bulb),"hours",`of a 10 W LED bulb`],
+  [nice(kg/STEAK_KG),"half-pound beef steaks",`from beef-herd cattle (Poore and Nemecek)`],
+  [nice(kg/CHOC_KG),"dark chocolate bars",`of 100 g each (Poore and Nemecek)`],
+  [nice(kg/PHONE_KG),"phone charges",`(EPA, 12.4 g CO2 per charge)`],
+  [nice(kg/STREAM_KG),"hours",`of streaming video (IEA, 36 g CO2 per hour)`]
  ].map(c=>`<li><strong>${c[0]}</strong><span>${c[1]} ${c[2]}</span></li>`).join("");
  const list=COMPARE.map(k=>({k:"c:"+k,name:ci["c:"+k].name,v:ci["c:"+k].v}));
  if(!list.some(x=>x.k===$("loc").value))list.push({k:$("loc").value,name:loc.name,v:loc.v});
