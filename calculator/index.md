@@ -1,12 +1,21 @@
+# Energy calculator
+
+Estimate how much electricity an analysis uses and the emissions that
+come with it. Pick the hardware, the runtime and where it runs. The
+calculator follows codecarbon's estimation method, the same engine
+CodeCarbonR uses, so you can report energy next to accuracy and runtime.
+
+## Calculator
+
 Example setups to start from. Change any field.
 
-Processor CPU model (searches CodeCarbon's list of 4,900+ CPUs)
+Processor CPU model (searches codecarbon's list of 4,900+ CPUs)
 
 Rated power, TDP (W)
 
 Number of CPUs (sockets)
 
-How hard is it working? Not sure: use half of TDP (CodeCarbon's constant
+How hard is it working? Not sure: use half of TDP (codecarbon's constant
 mode) I know the average CPU load
 
 Average CPU load: %
@@ -37,7 +46,7 @@ Count reruns, parameter sweeps and cross-validation folds in "times
 run".
 
 Where it runs Country or cloud region Data center overhead, PUE 1.0: no
-overhead counted (CodeCarbon's default, fine for a laptop) 1.54:
+overhead counted (codecarbon's default, fine for a laptop) 1.54:
 industry average data center (Uptime Institute, 2025) Enter my
 facility's PUE
 
@@ -53,99 +62,73 @@ CO2 equivalent
 
 ### The same job on other grids
 
-National averages from CodeCarbon's data. Where it runs can matter as
+National averages from codecarbon's data. Where it runs can matter as
 much as how long it runs.
 
 ## How the estimate works
 
-emissions = (CPU + RAM + GPU power) × hours × PUE × carbon intensity
+**emissions = (CPU + RAM + GPU power) × hours × PUE × carbon intensity**
 
-### CPU
+**CPU.** Power comes from the chip's rated TDP in codecarbon's CPU
+table. Without a measured load, codecarbon assumes half of TDP. With a
+load, it uses its whole-machine curve: TDP × (0.1 + 0.9 × load³), so an
+idle CPU still draws 10% of TDP. If a CPU isn't in the table, codecarbon
+falls back to 85 W.
 
-Power comes from the chip's rated TDP in CodeCarbon's CPU table. Without
-a measured load, CodeCarbon assumes half of TDP. With a load, it uses
-its whole-machine curve: TDP × (0.1 + 0.9 × load³), so an idle CPU still
-draws 10% of TDP. If a CPU isn't in the table, CodeCarbon falls back to
-85 W.
+**Memory.** codecarbon guesses the number of memory sticks (DIMMs) from
+total RAM, then counts 5 W per stick on x86 and 1.5 W on ARM, with less
+per stick past four, eight and sixteen. The floor is 10 W on x86 and 3 W
+on ARM. codecarbon's docs note that the 5 W figure has no published
+source.
 
-### Memory
+**GPU.** codecarbon doesn't estimate GPUs: it reads real power from
+NVIDIA's NVML or AMD's tools. Here, GPU power is the datasheet's maximum
+power times the load you set, which is this page's own assumption. At
+100% it's an upper bound.
 
-CodeCarbon guesses the number of memory sticks (DIMMs) from total RAM,
-then counts 5 W per stick on x86 and 1.5 W on ARM, with less per stick
-past four, eight and sixteen. The floor is 10 W on x86 and 3 W on ARM.
-CodeCarbon's docs note that the 5 W figure has no published source.
+**Grid and overhead.** Carbon intensity is the country's grid average
+from codecarbon's energy mix file (Our World in Data, using Ember
+lifecycle figures), or Google Cloud's published value for a region.
+codecarbon itself uses state or province data in the US, Canada and a
+few other countries, so a real run there may differ. PUE adds cooling
+and building overhead.
 
-### GPU
-
-CodeCarbon doesn't estimate GPUs: it reads real power from NVIDIA's NVML
-or AMD's tools. Here, GPU power is the datasheet's maximum power times
-the load you set, which is this page's own assumption. At 100% it's an
-upper bound.
-
-### Grid and overhead
-
-Carbon intensity is the country's grid average from CodeCarbon's energy
-mix file (Our World in Data, using Ember lifecycle figures), or Google
-Cloud's published value for a region. CodeCarbon itself uses state or
-province data in the US, Canada and a few other countries, so a real run
-there may differ. PUE adds cooling and building overhead.
-
-## Measure your own run instead
+## Measure your own run
 
 An estimate is a starting point. CodeCarbonR tracks the actual run from
 R, reading hardware counters where the machine allows it, and tells you
-whether it measured or estimated the CPU.
+whether it measured or estimated the CPU. See the
+[Quickstart](https://beabock.github.io/CodeCarbonR/articles/quickstart.md)
+for the full walkthrough.
 
-### Install and set up once
+``` r
+install.packages("CodeCarbonR")
+library(CodeCarbonR)
+setup_carbon_tracker()
 
-Copy
+result <- with_emissions_tracked(
+  {
+    Sys.sleep(2)
+    sum(1:1e7)
+  },
+  country_iso_code = "USA"
+)
+result
+```
 
-    install.packages("CodeCarbonR")
-    library(CodeCarbonR)
-    setup_carbon_tracker()
-
-setup_carbon_tracker() installs Python's codecarbon in its own conda
-environment, after asking.
-
-### Track a block of code
-
-Copy
-
-    result <- with_emissions_tracked(
-      {
-        Sys.sleep(2)
-        sum(1:1e7)
-      },
-      country_iso_code = "USA"
-    )
-
-    result
-    result$result
-
-### Track a longer workflow
-
-Copy
-
-    tracker <- carbon_tracker(country_iso_code = "USA")
-    tracker$start()
-    # ... code to measure ...
-    tracker$stop()
-
-Set country_iso_code every time: codecarbon otherwise falls back to a
-world average without saying so. list_carbon_tracker_countries() lists
-the codes.
-
-Package: [CodeCarbonR
-documentation](https://beabock.github.io/CodeCarbonR/) ·
-[CRAN](https://doi.org/10.32614/CRAN.package.CodeCarbonR) ·
-[GitHub](https://github.com/beabock/CodeCarbonR)
+Set `country_iso_code` every time: codecarbon otherwise falls back to a
+world average without saying so.
+[`list_carbon_tracker_countries()`](https://beabock.github.io/CodeCarbonR/reference/list_carbon_tracker_countries.md)
+lists the codes, and
+[`carbon_tracker()`](https://beabock.github.io/CodeCarbonR/reference/carbon_tracker.md)
+handles longer workflows.
 
 ## Sources
 
-1.  CodeCarbon methodology, latest docs: PUE default, CPU constant and
+1.  codecarbon methodology, latest docs: PUE default, CPU constant and
     load formulas, 85 W fallback, RAM rules, 475 g/kWh world default.
     [docs.codecarbon.io](https://docs.codecarbon.io/latest/explanation/methodology/)
-2.  CodeCarbon 3.3.3 data files: cpu_power.csv (CPU TDPs),
+2.  codecarbon 3.3.3 data files: cpu_power.csv (CPU TDPs),
     global_energy_mix.json (country carbon intensity, mostly 2025),
     cloud/impact.csv (Google Cloud regions). Read Dec 22, 2026.
     [github.com/mlco2/codecarbon](https://github.com/mlco2/codecarbon)
@@ -176,5 +159,8 @@ documentation](https://beabock.github.io/CodeCarbonR/) ·
 9.  IEA: about 36 g CO2 per hour of streaming video, a 2019 global
     average that depends heavily on device, network and grid.
     [iea.org](https://www.iea.org/commentaries/the-carbon-footprint-of-streaming-video-fact-checking-the-headlines)
-10. The 10 W LED bulb comparison is simple arithmetic for scale
-    assumption
+10. The 10 W LED bulb comparison is simple arithmetic for scale, not a
+    sourced figure.
+
+Estimates only. Real draw depends on the workload, cooling and the hour
+of day on the grid.
