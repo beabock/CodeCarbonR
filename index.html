@@ -22,7 +22,7 @@
 
     <a class="navbar-brand me-2" href="index.html">CodeCarbonR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.1.9000</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.2.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -63,10 +63,21 @@
 <p>Only 1.9% of papers published in the journal <em>Environmental Data Science</em> report the carbon footprint of their own computational methods. Python has <a href="https://github.com/mlco2/codecarbon" class="external-link">codecarbon</a> and a handful of other tools for closing that gap; R didn’t have one. CodeCarbonR wraps codecarbon via <a href="https://rstudio.github.io/reticulate/" class="external-link">reticulate</a> so R users can track the energy consumption and estimated carbon emissions of their own code in a couple of lines, with the same rigor.</p>
 <p><img src="reference/figures/validation-plot.png" alt="Bar chart comparing R and Python wall-clock duration across six paired validation workloads" width="100%"></p>
 <div class="section level2">
+<h2 id="installation">Installation<a class="anchor" aria-label="anchor" href="#installation"></a>
+</h2>
+<p>Install the released version from CRAN:</p>
+<div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/install.packages.html" class="external-link">install.packages</a></span><span class="op">(</span><span class="st">"CodeCarbonR"</span><span class="op">)</span></span></code></pre></div>
+<p><code><a href="reference/compare_emissions.html">compare_emissions()</a></code>, <code><a href="reference/emissions_statement.html">emissions_statement()</a></code> and the other reporting functions are new in version 0.2.0. If CRAN still lists 0.1.1, install the development version from GitHub:</p>
+<div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="co"># install.packages("pak")</span></span>
+<span><span class="fu">pak</span><span class="fu">::</span><span class="fu"><a href="https://pak.r-lib.org/reference/pak.html" class="external-link">pak</a></span><span class="op">(</span><span class="st">"beabock/CodeCarbonR"</span><span class="op">)</span></span></code></pre></div>
+</div>
+<div class="section level2">
 <h2 id="setup">Setup<a class="anchor" aria-label="anchor" href="#setup"></a>
 </h2>
 <p>codecarbon runs in a dedicated conda environment, installed on first use:</p>
-<div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://beabock.github.io/CodeCarbonR/">CodeCarbonR</a></span><span class="op">)</span></span>
 <span><span class="fu"><a href="reference/setup_carbon_tracker.html">setup_carbon_tracker</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
 <p>This installs Miniconda if needed, creates a conda environment named <code>r-codecarbon</code>, and installs codecarbon into it. Nothing is installed without confirmation.</p>
@@ -74,7 +85,7 @@
 <div class="section level2">
 <h2 id="usage">Usage<a class="anchor" aria-label="anchor" href="#usage"></a>
 </h2>
-<div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">result</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/with_emissions_tracked.html">with_emissions_tracked</a></span><span class="op">(</span></span>
 <span>  <span class="op">{</span></span>
 <span>    <span class="fu"><a href="https://rdrr.io/r/base/Sys.sleep.html" class="external-link">Sys.sleep</a></span><span class="op">(</span><span class="fl">2</span><span class="op">)</span></span>
@@ -93,7 +104,7 @@
 <span><span class="co">#&gt; [1] 50000005000000</span></span></code></pre></div>
 <p><code>country_iso_code</code> is required, since codecarbon silently falls back to a world-average carbon intensity if it’s left unset. Call <code><a href="reference/list_carbon_tracker_countries.html">list_carbon_tracker_countries()</a></code> for the supported codes.</p>
 <p>To put a result in everyday terms, pass it to <code><a href="reference/compare_emissions.html">compare_emissions()</a></code>. It also takes a plain number, in kg unless you say otherwise:</p>
-<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="reference/compare_emissions.html">compare_emissions</a></span><span class="op">(</span><span class="fl">0.91</span>, unit <span class="op">=</span> <span class="st">"g"</span><span class="op">)</span></span>
 <span><span class="co">#&gt; 0.91 g CO2e is about the same as:</span></span>
 <span><span class="co">#&gt;   12 feet driven in a typical gasoline car</span></span>
@@ -103,8 +114,16 @@
 <span><span class="co">#&gt;   8 minutes of CO2 uptake by one young city tree</span></span>
 <span><span class="co">#&gt;   6 seconds of electricity for an average US home</span></span></code></pre></div>
 <p>Or ask for them up front with <code>with_emissions_tracked(..., compare = TRUE)</code>, which prints the comparisons under the emissions summary.</p>
+<p>To report a result in a paper, <code><a href="reference/emissions_statement.html">emissions_statement()</a></code> writes the sentence for you:</p>
+<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="reference/emissions_statement.html">emissions_statement</a></span><span class="op">(</span><span class="va">result</span><span class="op">)</span></span>
+<span><span class="co">#&gt; Running this analysis used 0.012 Wh of electricity and emitted an</span></span>
+<span><span class="co">#&gt; estimated 4.3 mg CO2e over 2.1 seconds, based on the average carbon</span></span>
+<span><span class="co">#&gt; intensity of the United States electricity grid. Energy use and</span></span>
+<span><span class="co">#&gt; emissions were measured with CodeCarbonR 0.2.0 (codecarbon 3.3.0).</span></span></code></pre></div>
+<p><code><a href="reference/emissions_on_other_grids.html">emissions_on_other_grids()</a></code> shows what the same run would emit elsewhere, <code><a href="reference/read_emissions_log.html">read_emissions_log()</a></code> reads every run a tracker has logged, and <code><a href="reference/track_chunk_emissions.html">track_chunk_emissions()</a></code> measures chunks in R Markdown and Quarto documents.</p>
 <p>For longer-running or multi-step tracking, use <code><a href="reference/carbon_tracker.html">carbon_tracker()</a></code> directly:</p>
-<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">tracker</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/carbon_tracker.html">carbon_tracker</a></span><span class="op">(</span>country_iso_code <span class="op">=</span> <span class="st">"USA"</span><span class="op">)</span></span>
 <span><span class="va">tracker</span><span class="op">$</span><span class="fu">start</span><span class="op">(</span><span class="op">)</span></span>
 <span><span class="co"># ... code to measure ...</span></span>
@@ -119,7 +138,7 @@
 <h2 id="learn-more">Learn more<a class="anchor" aria-label="anchor" href="#learn-more"></a>
 </h2>
 <p>To get a rough number before you run anything, the <a href="https://beabock.github.io/CodeCarbonR/calculator/">energy calculator</a> estimates energy use and emissions from hardware, runtime and location using codecarbon’s method.</p>
-<p>The <a href="https://beabock.github.io/CodeCarbonR/articles/quickstart.html">quickstart vignette</a> is a five-minute walkthrough covering setup, tracking a block of code, and reading the result. See <code>comparison/coverage_matrix.md</code> in the repository for what’s been validated against codecarbon directly, on which platforms.</p>
+<p>The <a href="https://beabock.github.io/CodeCarbonR/articles/quickstart.html">quickstart vignette</a> is a five-minute walkthrough covering setup, tracking a block of code, and reading the result. See <a href="https://github.com/beabock/CodeCarbonR/blob/main/comparison/coverage_matrix.md" class="external-link"><code>comparison/coverage_matrix.md</code></a> in the repository for what’s been validated against codecarbon directly, on which platforms.</p>
 </div>
 <div class="section level2">
 <h2 id="citation">Citation<a class="anchor" aria-label="anchor" href="#citation"></a>
@@ -172,6 +191,7 @@
 <div class="dev-status">
 <h2 data-toc-skip>Dev status</h2>
 <ul class="list-unstyled">
+<li><a href="https://CRAN.R-project.org/package=CodeCarbonR" class="external-link"><img src="https://www.r-pkg.org/badges/version/CodeCarbonR" alt="CRAN status"></a></li>
 <li><a href="https://github.com/beabock/CodeCarbonR/actions/workflows/R-CMD-check.yaml" class="external-link"><img src="https://github.com/beabock/CodeCarbonR/actions/workflows/R-CMD-check.yaml/badge.svg" alt="R-CMD-check"></a></li>
 <li><a href="https://github.com/beabock/CodeCarbonR/blob/main/LICENSE.md" class="external-link"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="License: MIT"></a></li>
 <li><a href="https://doi.org/10.5281/zenodo.22049425" class="external-link"><img src="https://zenodo.org/badge/DOI/10.5281/zenodo.22049425.svg" alt="DOI"></a></li>

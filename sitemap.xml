@@ -3,7 +3,6 @@
 <url><loc>https://beabock.github.io/CodeCarbonR/CONTRIBUTING.html</loc></url>
 <url><loc>https://beabock.github.io/CodeCarbonR/LICENSE-text.html</loc></url>
 <url><loc>https://beabock.github.io/CodeCarbonR/LICENSE.html</loc></url>
-<url><loc>https://beabock.github.io/CodeCarbonR/RELEASING.html</loc></url>
 <url><loc>https://beabock.github.io/CodeCarbonR/articles/index.html</loc></url>
 <url><loc>https://beabock.github.io/CodeCarbonR/articles/quickstart.html</loc></url>
 <url><loc>https://beabock.github.io/CodeCarbonR/authors.html</loc></url>
@@ -12,11 +11,16 @@
 <url><loc>https://beabock.github.io/CodeCarbonR/news/index.html</loc></url>
 <url><loc>https://beabock.github.io/CodeCarbonR/reference/carbon_tracker.html</loc></url>
 <url><loc>https://beabock.github.io/CodeCarbonR/reference/carbon_tracker_ready.html</loc></url>
+<url><loc>https://beabock.github.io/CodeCarbonR/reference/chunk_emissions.html</loc></url>
 <url><loc>https://beabock.github.io/CodeCarbonR/reference/compare_emissions.html</loc></url>
+<url><loc>https://beabock.github.io/CodeCarbonR/reference/emissions_on_other_grids.html</loc></url>
+<url><loc>https://beabock.github.io/CodeCarbonR/reference/emissions_statement.html</loc></url>
 <url><loc>https://beabock.github.io/CodeCarbonR/reference/index.html</loc></url>
 <url><loc>https://beabock.github.io/CodeCarbonR/reference/list_carbon_tracker_countries.html</loc></url>
 <url><loc>https://beabock.github.io/CodeCarbonR/reference/print.carbon_emissions.html</loc></url>
+<url><loc>https://beabock.github.io/CodeCarbonR/reference/read_emissions_log.html</loc></url>
 <url><loc>https://beabock.github.io/CodeCarbonR/reference/setup_carbon_tracker.html</loc></url>
+<url><loc>https://beabock.github.io/CodeCarbonR/reference/track_chunk_emissions.html</loc></url>
 <url><loc>https://beabock.github.io/CodeCarbonR/reference/with_emissions_tracked.html</loc></url>
 </urlset>
 

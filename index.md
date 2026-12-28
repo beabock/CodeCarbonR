@@ -12,6 +12,26 @@ in a couple of lines, with the same rigor.
 ![Bar chart comparing R and Python wall-clock duration across six paired
 validation workloads](reference/figures/validation-plot.png)
 
+## Installation
+
+Install the released version from CRAN:
+
+``` r
+
+install.packages("CodeCarbonR")
+```
+
+[`compare_emissions()`](https://beabock.github.io/CodeCarbonR/reference/compare_emissions.md),
+[`emissions_statement()`](https://beabock.github.io/CodeCarbonR/reference/emissions_statement.md)
+and the other reporting functions are new in version 0.2.0. If CRAN
+still lists 0.1.1, install the development version from GitHub:
+
+``` r
+
+# install.packages("pak")
+pak::pak("beabock/CodeCarbonR")
+```
+
 ## Setup
 
 codecarbon runs in a dedicated conda environment, installed on first
@@ -74,6 +94,26 @@ Or ask for them up front with
 `with_emissions_tracked(..., compare = TRUE)`, which prints the
 comparisons under the emissions summary.
 
+To report a result in a paper,
+[`emissions_statement()`](https://beabock.github.io/CodeCarbonR/reference/emissions_statement.md)
+writes the sentence for you:
+
+``` r
+
+emissions_statement(result)
+#> Running this analysis used 0.012 Wh of electricity and emitted an
+#> estimated 4.3 mg CO2e over 2.1 seconds, based on the average carbon
+#> intensity of the United States electricity grid. Energy use and
+#> emissions were measured with CodeCarbonR 0.2.0 (codecarbon 3.3.0).
+```
+
+[`emissions_on_other_grids()`](https://beabock.github.io/CodeCarbonR/reference/emissions_on_other_grids.md)
+shows what the same run would emit elsewhere,
+[`read_emissions_log()`](https://beabock.github.io/CodeCarbonR/reference/read_emissions_log.md)
+reads every run a tracker has logged, and
+[`track_chunk_emissions()`](https://beabock.github.io/CodeCarbonR/reference/track_chunk_emissions.md)
+measures chunks in R Markdown and Quarto documents.
+
 For longer-running or multi-step tracking, use
 [`carbon_tracker()`](https://beabock.github.io/CodeCarbonR/reference/carbon_tracker.md)
 directly:
@@ -107,9 +147,10 @@ codecarbon’s method.
 The [quickstart
 vignette](https://beabock.github.io/CodeCarbonR/articles/quickstart.html)
 is a five-minute walkthrough covering setup, tracking a block of code,
-and reading the result. See `comparison/coverage_matrix.md` in the
-repository for what’s been validated against codecarbon directly, on
-which platforms.
+and reading the result. See
+[`comparison/coverage_matrix.md`](https://github.com/beabock/CodeCarbonR/blob/main/comparison/coverage_matrix.md)
+in the repository for what’s been validated against codecarbon directly,
+on which platforms.
 
 ## Citation
 

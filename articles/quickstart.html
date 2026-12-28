@@ -19,7 +19,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">CodeCarbonR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.1.9000</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.2.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -68,7 +68,7 @@
 estimates the CO2 it’s responsible for, by wrapping the Python <a href="https://github.com/mlco2/codecarbon" class="external-link">codecarbon</a> package. This
 page is a five-minute walkthrough: install it, track one block of code,
 and read the result. It doesn’t try to explain codecarbon’s own
-measurement internals in depth – see <a href="https://docs.codecarbon.io/" class="external-link">codecarbon’s docs</a> for that.</p>
+measurement internals in depth; <a href="https://docs.codecarbon.io/" class="external-link">codecarbon’s docs</a> cover that.</p>
 <div class="section level2">
 <h2 id="one-time-setup">One-time setup<a class="anchor" aria-label="anchor" href="#one-time-setup"></a>
 </h2>
@@ -89,7 +89,7 @@ environment automatically.</p>
 </h2>
 <p>Wrap whatever you want measured in
 <code><a href="../reference/with_emissions_tracked.html">with_emissions_tracked()</a></code>, and pass a 3-letter
-<code>country_iso_code</code> – carbon intensity varies enormously by
+<code>country_iso_code</code>. Carbon intensity varies enormously with a
 country’s grid mix, so this is required rather than defaulted:</p>
 <div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">result</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/with_emissions_tracked.html">with_emissions_tracked</a></span><span class="op">(</span></span>
@@ -155,7 +155,42 @@ things, and takes tracker output directly:</p>
 emissions summary. <code><a href="../reference/compare_emissions.html">compare_emissions()</a></code> also takes a plain
 number in mg, g, kg (the default) or tonnes, such as
 <code>compare_emissions(0.91, unit = "g")</code>. See
-<code><a href="../reference/compare_emissions.html">?compare_emissions</a></code> for the factors and their sources.</p>
+<code><a href="../reference/compare_emissions.html">?compare_emissions</a></code> for the factors and their sources. These
+comparisons are new in version 0.2.0; if CRAN still lists 0.1.1, install
+the development version with
+<code>pak::pak("beabock/CodeCarbonR")</code>.</p>
+</div>
+<div class="section level2">
+<h2 id="reporting-the-result">Reporting the result<a class="anchor" aria-label="anchor" href="#reporting-the-result"></a>
+</h2>
+<p><code><a href="../reference/emissions_statement.html">emissions_statement()</a></code> turns a result into a sentence for
+the methods or results section of a paper, with the electricity used,
+the estimated emissions, the runtime, the grid and the package
+versions:</p>
+<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="../reference/emissions_statement.html">emissions_statement</a></span><span class="op">(</span><span class="va">result</span><span class="op">)</span></span></code></pre></div>
+<p><code><a href="../reference/emissions_on_other_grids.html">emissions_on_other_grids()</a></code> keeps the measured
+electricity and shows what it would emit on other countries’ grids,
+which is often the biggest lever on a footprint:</p>
+<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="../reference/emissions_on_other_grids.html">emissions_on_other_grids</a></span><span class="op">(</span><span class="va">result</span><span class="op">)</span></span></code></pre></div>
+</div>
+<div class="section level2">
+<h2 id="tracking-chunks-in-r-markdown-and-quarto">Tracking chunks in R Markdown and Quarto<a class="anchor" aria-label="anchor" href="#tracking-chunks-in-r-markdown-and-quarto"></a>
+</h2>
+<p>To measure the chunks of a report, call
+<code><a href="../reference/track_chunk_emissions.html">track_chunk_emissions()</a></code> in a setup chunk and add
+<code>track_emissions = TRUE</code> to the chunks you want measured, or
+pass <code>all_chunks = TRUE</code> to measure every chunk. A short line
+with each chunk’s energy and emissions appears under it, and
+<code><a href="../reference/chunk_emissions.html">chunk_emissions()</a></code> returns them all for a table or a
+total:</p>
+<div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="../reference/track_chunk_emissions.html">track_chunk_emissions</a></span><span class="op">(</span>country_iso_code <span class="op">=</span> <span class="st">"USA"</span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># In a later chunk header: {r fit-model, track_emissions = TRUE}</span></span>
+<span></span>
+<span><span class="fu"><a href="../reference/chunk_emissions.html">chunk_emissions</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
 </div>
 <div class="section level2">
 <h2 id="tracking-several-phases-separately">Tracking several phases separately<a class="anchor" aria-label="anchor" href="#tracking-several-phases-separately"></a>
@@ -165,7 +200,7 @@ measured independently, use <code><a href="../reference/carbon_tracker.html">car
 instead of <code><a href="../reference/with_emissions_tracked.html">with_emissions_tracked()</a></code>. Each
 <code>$start()</code>/<code>$stop()</code> pair appends one row to
 <code>emissions.csv</code>:</p>
-<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">data_tracker</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/carbon_tracker.html">carbon_tracker</a></span><span class="op">(</span>country_iso_code <span class="op">=</span> <span class="st">"USA"</span>, output_dir <span class="op">=</span> <span class="st">"emissions_log"</span><span class="op">)</span></span>
 <span><span class="va">data_tracker</span><span class="op">$</span><span class="fu">start</span><span class="op">(</span><span class="op">)</span></span>
 <span><span class="co"># ... load/prepare data ...</span></span>
@@ -178,9 +213,13 @@ instead of <code><a href="../reference/with_emissions_tracked.html">with_emissio
 <p>Note that’s <em>two</em> tracker instances, one per phase, not one
 instance restarted. Restarting a single tracker instance after
 <code>$stop()</code> doesn’t give you an independent measurement for the
-second phase – see <code><a href="../reference/carbon_tracker.html">?carbon_tracker</a></code> for why, and
+second phase. See <code><a href="../reference/carbon_tracker.html">?carbon_tracker</a></code> for why, and
 <code>output_dir</code> if you want the CSV to land somewhere other than
 the working directory.</p>
+<p><code><a href="../reference/read_emissions_log.html">read_emissions_log()</a></code> reads that CSV back as one row per
+phase and prints the totals:</p>
+<div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="../reference/read_emissions_log.html">read_emissions_log</a></span><span class="op">(</span><span class="st">"emissions_log"</span><span class="op">)</span></span></code></pre></div>
 </div>
 <div class="section level2">
 <h2 id="how-accurate-is-this">How accurate is this?<a class="anchor" aria-label="anchor" href="#how-accurate-is-this"></a>

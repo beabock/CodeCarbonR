@@ -38,11 +38,11 @@ A `CarbonTracker` R6 object.
 Each tracker instance supports one `$start()`/`$stop()` cycle. Calling
 `$start()` again after `$stop()` on the same instance does not restart
 measurement, because codecarbon's underlying tracker never resets its
-internal clock – but exactly what the next `$stop()` returns depends on
-the installed codecarbon version: codecarbon 2.x returns the first
-cycle's emissions/energy figures again, frozen; codecarbon 3.x instead
-keeps accumulating energy from the original start, so the second reading
-comes back inflated rather than frozen. Either way it is not an isolated
+internal clock. Exactly what the next `$stop()` returns depends on the
+installed codecarbon version: codecarbon 2.x returns the first cycle's
+emissions/energy figures again, frozen; codecarbon 3.x instead keeps
+accumulating energy from the original start, so the second reading comes
+back inflated rather than frozen. Either way it is not an isolated
 measurement of the second cycle's own work, and `duration` keeps
 climbing from the original start rather than resetting. To measure
 several phases separately, create a new `carbon_tracker()` per phase;
@@ -62,7 +62,5 @@ if (carbon_tracker_ready()) {
   emissions <- tracker$stop()
   print(emissions)
 }
-#> Downloading uv...
-#> Done!
 # }
 ```

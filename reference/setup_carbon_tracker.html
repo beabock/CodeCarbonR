@@ -15,7 +15,7 @@ the function refuses to run outside an interactive session."><meta property="og:
 
     <a class="navbar-brand me-2" href="../index.html">CodeCarbonR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.1.9000</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.2.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -73,25 +73,22 @@ the function refuses to run outside an interactive session.</p>
     </div>
     <div class="section level2">
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
-    <p>Installs codecarbon <code>&gt;= 2.2.2</code> – a floor, not an exact pin. That's the
-oldest version this package has actually been validated against (see
+    <p>Installs codecarbon <code>&gt;= 2.2.2</code>. That is a floor, not an exact pin: it's
+the oldest version this package has been validated against (see
 <code>comparison/coverage_matrix.md</code> and <code>NEWS.md</code> for exactly which versions
 were validated, and where); newer codecarbon releases are expected and
 welcome, since they bring updated carbon-intensity data along with
 whatever bug fixes landed upstream. codecarbon's behavior has changed
 between versions before (see <code><a href="carbon_tracker.html">carbon_tracker()</a></code>'s docs on tracker
 restart), so if something about CodeCarbonR's output looks different
-after a codecarbon upgrade, that's the first thing to check. Keep the
-floor here in sync with DESCRIPTION's <code>SystemRequirements</code> field if it
-changes.</p>
+after a codecarbon upgrade, that's the first thing to check.</p>
     </div>
 
     <div class="section level2">
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
     <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="kw">if</span> <span class="op">(</span><span class="cn">FALSE</span><span class="op">)</span> <span class="op">{</span> <span class="co"># \dontrun{</span></span></span>
-<span class="r-in"><span><span class="co"># Installs software and prompts for confirmation, so this never runs</span></span></span>
-<span class="r-in"><span><span class="co"># under R CMD check (or any other non-interactive session) -- call it</span></span></span>
-<span class="r-in"><span><span class="co"># once, by hand, from an interactive R console.</span></span></span>
+<span class="r-in"><span><span class="co"># Installs software after asking you to confirm, so run it once by hand</span></span></span>
+<span class="r-in"><span><span class="co"># from an interactive R console.</span></span></span>
 <span class="r-in"><span><span class="fu">setup_carbon_tracker</span><span class="op">(</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="op">}</span> <span class="co"># }</span></span></span>
 </code></pre></div>

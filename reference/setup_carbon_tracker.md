@@ -28,8 +28,8 @@ if setup was cancelled.
 
 ## Details
 
-Installs codecarbon `>= 2.2.2` – a floor, not an exact pin. That's the
-oldest version this package has actually been validated against (see
+Installs codecarbon `>= 2.2.2`. That is a floor, not an exact pin: it's
+the oldest version this package has been validated against (see
 `comparison/coverage_matrix.md` and `NEWS.md` for exactly which versions
 were validated, and where); newer codecarbon releases are expected and
 welcome, since they bring updated carbon-intensity data along with
@@ -38,16 +38,14 @@ between versions before (see
 [`carbon_tracker()`](https://beabock.github.io/CodeCarbonR/reference/carbon_tracker.md)'s
 docs on tracker restart), so if something about CodeCarbonR's output
 looks different after a codecarbon upgrade, that's the first thing to
-check. Keep the floor here in sync with DESCRIPTION's
-`SystemRequirements` field if it changes.
+check.
 
 ## Examples
 
 ``` r
 if (FALSE) { # \dontrun{
-# Installs software and prompts for confirmation, so this never runs
-# under R CMD check (or any other non-interactive session) -- call it
-# once, by hand, from an interactive R console.
+# Installs software after asking you to confirm, so run it once by hand
+# from an interactive R console.
 setup_carbon_tracker()
 } # }
 ```

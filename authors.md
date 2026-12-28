@@ -15,14 +15,14 @@ Source:
 [`inst/CITATION`](https://github.com/beabock/CodeCarbonR/blob/main/inst/CITATION)
 
 Bock B, Peterson R, Van Bramer D (2026). *CodeCarbonR: Track Energy
-Consumption and Carbon Emissions of R Code*. R package version
-0.1.1.9000, <https://github.com/beabock/CodeCarbonR>.
+Consumption and Carbon Emissions of R Code*. R package version 0.2.0,
+<https://github.com/beabock/CodeCarbonR>.
 
     @Manual{,
       title = {CodeCarbonR: Track Energy Consumption and Carbon Emissions of R Code},
       author = {Beatrice Bock and Rachel Peterson and Dylan {Van Bramer}},
       year = {2026},
-      note = {R package version 0.1.1.9000},
+      note = {R package version 0.2.0},
       url = {https://github.com/beabock/CodeCarbonR},
     }
 

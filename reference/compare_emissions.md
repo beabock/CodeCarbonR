@@ -19,8 +19,11 @@ compare_emissions(x, unit = c("kg", "g", "mg", "t"))
   Emissions to compare: a single number, a `carbon_emissions` object
   from
   [`carbon_tracker()`](https://beabock.github.io/CodeCarbonR/reference/carbon_tracker.md),
-  or the result of
-  [`with_emissions_tracked()`](https://beabock.github.io/CodeCarbonR/reference/with_emissions_tracked.md).
+  the result of
+  [`with_emissions_tracked()`](https://beabock.github.io/CodeCarbonR/reference/with_emissions_tracked.md),
+  or an emissions log from
+  [`read_emissions_log()`](https://beabock.github.io/CodeCarbonR/reference/read_emissions_log.md),
+  whose runs are added up.
 
 - unit:
 

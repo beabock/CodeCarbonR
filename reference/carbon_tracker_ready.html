@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">CodeCarbonR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.1.9000</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.2.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -55,12 +55,8 @@ when no Python interpreter can be found at all).</p>
     <div class="section level2">
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
     <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="co"># \donttest{</span></span></span>
-<span class="r-in"><span><span class="co"># Not \dontrun{} -- this genuinely works, it's just slow: on a machine</span></span></span>
-<span class="r-in"><span><span class="co"># with no Python configured (e.g. a fresh CRAN check environment),</span></span></span>
-<span class="r-in"><span><span class="co"># reticulate's interpreter discovery alone can take &gt;10s before this</span></span></span>
-<span class="r-in"><span><span class="co"># returns FALSE. \donttest{} keeps it out of the default check timing</span></span></span>
-<span class="r-in"><span><span class="co"># while still letting CRAN's extended checks and interactive users</span></span></span>
-<span class="r-in"><span><span class="co"># verify it actually runs.</span></span></span>
+<span class="r-in"><span><span class="co"># On a machine with no Python set up, this can take several seconds</span></span></span>
+<span class="r-in"><span><span class="co"># before it returns FALSE.</span></span></span>
 <span class="r-in"><span><span class="fu">carbon_tracker_ready</span><span class="op">(</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] FALSE</span>
 <span class="r-in"><span><span class="co"># }</span></span></span>

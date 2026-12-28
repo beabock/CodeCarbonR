@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">CodeCarbonR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.1.9000</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.2.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -37,17 +37,21 @@
     </div>
 
     <div class="section level2">
-<h2 class="pkg-version" data-toc-text="development version" id="codecarbonr-development-version">CodeCarbonR (development version)<a class="anchor" aria-label="anchor" href="#codecarbonr-development-version"></a></h2>
+<h2 class="pkg-version" data-toc-text="0.2.0" id="codecarbonr-020">CodeCarbonR 0.2.0<a class="anchor" aria-label="anchor" href="#codecarbonr-020"></a></h2>
 <ul><li>New <code><a href="../reference/compare_emissions.html">compare_emissions()</a></code> puts an amount of CO2e next to everyday things, such as miles driven, smartphone charges and minutes of streaming video. It takes a number in mg, g, kg or tonnes, or tracker output directly. Factors come from the US EPA Greenhouse Gas Equivalencies Calculator, the IEA and Poore and Nemecek (2018).</li>
 <li>
 <code><a href="../reference/with_emissions_tracked.html">with_emissions_tracked()</a></code> gains <code>compare = TRUE</code>, which prints the same everyday comparisons under the emissions summary. Tracker output from <code>$stop()</code> can show them with <code>print(x, compare = TRUE)</code>. Default output is unchanged.</li>
+<li>New <code><a href="../reference/emissions_statement.html">emissions_statement()</a></code> writes a sentence for a paper’s methods or results: electricity used, estimated emissions, runtime, grid, and the CodeCarbonR and codecarbon versions.</li>
+<li>New <code><a href="../reference/read_emissions_log.html">read_emissions_log()</a></code> reads a tracker’s <code>emissions.csv</code> as a data frame and prints the totals across runs. <code><a href="../reference/compare_emissions.html">compare_emissions()</a></code> and <code><a href="../reference/emissions_statement.html">emissions_statement()</a></code> accept it.</li>
+<li>New <code><a href="../reference/emissions_on_other_grids.html">emissions_on_other_grids()</a></code> shows what a run’s measured electricity would emit on other countries’ grids.</li>
+<li>New <code><a href="../reference/track_chunk_emissions.html">track_chunk_emissions()</a></code> measures R Markdown and Quarto chunks marked <code>track_emissions = TRUE</code> (or every chunk), and <code><a href="../reference/chunk_emissions.html">chunk_emissions()</a></code> collects the results.</li>
 <li>The website’s energy calculator has a matching box for comparing any CO2e amount.</li>
 </ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.1.1" id="codecarbonr-011">CodeCarbonR 0.1.1<a class="anchor" aria-label="anchor" href="#codecarbonr-011"></a></h2><p class="text-muted">CRAN release: 2026-09-21</p>
 <ul><li>Corrected author metadata: fixed the spelling of Rachel Peterson’s surname and the capitalization of Dylan Van Bramer’s, and added Rachel’s ORCID iD.</li>
 <li>
-<code>citation("CodeCarbonR")</code> now also lists the accompanying preprint (Bock, Van Bramer &amp; Peterson, 2026, <a href="doi:10.33774/coe-2026-v69v8" class="uri">doi:10.33774/coe-2026-v69v8</a>).</li>
+<code>citation("CodeCarbonR")</code> now also lists the accompanying preprint (Bock, Van Bramer &amp; Peterson, 2026, <a href="https://doi.org/10.33774/coe-2026-v69v8" class="external-link">doi:10.33774/coe-2026-v69v8</a>).</li>
 <li>No functional changes to the package.</li>
 </ul></div>
     <div class="section level2">
@@ -72,19 +76,18 @@
 </ul></div>
 <div class="section level3">
 <h3 id="codecarbon-version-compatibility-0-1-0">codecarbon version compatibility<a class="anchor" aria-label="anchor" href="#codecarbon-version-compatibility-0-1-0"></a></h3>
-<p><code><a href="../reference/setup_carbon_tracker.html">setup_carbon_tracker()</a></code> installs codecarbon <code>&gt;= 2.2.2</code> – a floor, not an exact pin (see <code><a href="../reference/setup_carbon_tracker.html">?setup_carbon_tracker</a></code> for why). Versions actually validated against so far:</p>
+<p><code><a href="../reference/setup_carbon_tracker.html">setup_carbon_tracker()</a></code> installs codecarbon <code>&gt;= 2.2.2</code>, a floor rather than an exact pin (see <code><a href="../reference/setup_carbon_tracker.html">?setup_carbon_tracker</a></code> for why). Versions actually validated against so far:</p>
 <ul><li>
-<strong>2.2.2</strong> – full local validation, Windows (comparison cases 01-06 rendered end to end; <code>tests/testthat/test-tracker.R</code>’s tracker-restart regression test confirmed against this version directly).</li>
+<strong>2.2.2:</strong> full local validation, Windows (comparison cases 01-06 rendered end to end; <code>tests/testthat/test-tracker.R</code>’s tracker-restart regression test confirmed against this version directly).</li>
 <li>
-<strong>3.3.0</strong> – validated via GitHub Actions CI (Windows/Mac/Linux, <code>R CMD check</code> + <code>testthat</code>), and directly against the tracker-restart behavior in an isolated environment. Tracker-restart behavior differs from 2.2.2 (see Known limitations below) but CodeCarbonR’s own tests pass against both.</li>
-</ul><p>If you validate against a different version (e.g. a Monsoon HPC run), add it to this list rather than replacing what’s here – the point is an honest record of what’s actually been checked, not just the most recent.</p>
-</div>
+<strong>3.3.0:</strong> validated via GitHub Actions CI (Windows/Mac/Linux, <code>R CMD check</code> + <code>testthat</code>), and directly against the tracker-restart behavior in an isolated environment. Tracker-restart behavior differs from 2.2.2 (see Known limitations below) but CodeCarbonR’s own tests pass against both.</li>
+</ul></div>
 <div class="section level3">
 <h3 id="known-limitations-0-1-0">Known limitations<a class="anchor" aria-label="anchor" href="#known-limitations-0-1-0"></a></h3>
-<ul><li>Restarting a single <code><a href="../reference/carbon_tracker.html">carbon_tracker()</a></code> instance (<code>$start()</code> after a prior <code>$stop()</code>) does not produce an independent measurement for the new phase – codecarbon’s underlying tracker never resets its internal clock on <code><a href="https://rdrr.io/r/base/stop.html" class="external-link">stop()</a></code>. What that produces downstream is codecarbon-version- dependent (frozen stale reading on 2.2.2, inflated cumulative reading on 3.3.0 – see the “codecarbon version compatibility” section above), but it’s never a clean isolated measurement either way. Use a separate <code><a href="../reference/carbon_tracker.html">carbon_tracker()</a></code> per phase instead. See <code><a href="../reference/carbon_tracker.html">?carbon_tracker</a></code>.</li>
+<ul><li>Restarting a single <code><a href="../reference/carbon_tracker.html">carbon_tracker()</a></code> instance (<code>$start()</code> after a prior <code>$stop()</code>) does not produce an independent measurement for the new phase, because codecarbon’s underlying tracker never resets its internal clock on <code><a href="https://rdrr.io/r/base/stop.html" class="external-link">stop()</a></code>. What that produces depends on the codecarbon version (a frozen stale reading on 2.2.2, an inflated cumulative reading on 3.3.0; see “codecarbon version compatibility” above), but it’s never a clean isolated measurement either way. Use a separate <code><a href="../reference/carbon_tracker.html">carbon_tracker()</a></code> per phase instead. See <code><a href="../reference/carbon_tracker.html">?carbon_tracker</a></code>.</li>
 <li>GPU tracking (<code>comparison/07_gpu_neural_net</code>) is implemented but not yet validated on real GPU hardware.</li>
-<li>macOS/Apple Silicon and Linux: the package itself installs and passes <code>R CMD check</code>/<code>testthat</code> on both via GitHub Actions CI, but the comparison suite (cases 01-06) has only been rendered end to end on Windows so far. CI passing is a package-level signal, not evidence that the comparison suite’s accuracy validation holds on those platforms – don’t cite this as cross-platform accuracy validation without an actual comparison-suite render on Mac/Linux.</li>
-</ul><p>See <code>comparison/coverage_matrix.md</code> for full validation status per test case and platform.</p>
+<li>macOS/Apple Silicon and Linux: the package itself installs and passes <code>R CMD check</code>/<code>testthat</code> on both via GitHub Actions CI, but the comparison suite (cases 01-06) has only been rendered end to end on Windows so far. CI passing is a package-level signal, not evidence that the comparison suite’s accuracy validation holds on those platforms. It shouldn’t be cited as cross-platform accuracy validation until the comparison suite has been rendered on Mac and Linux.</li>
+</ul><p>See <a href="https://github.com/beabock/CodeCarbonR/blob/main/comparison/coverage_matrix.md" class="external-link"><code>comparison/coverage_matrix.md</code></a> for full validation status per test case and platform.</p>
 </div>
 </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

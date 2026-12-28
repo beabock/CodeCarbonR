@@ -5,8 +5,8 @@ the CO2 it’s responsible for, by wrapping the Python
 [codecarbon](https://github.com/mlco2/codecarbon) package. This page is
 a five-minute walkthrough: install it, track one block of code, and read
 the result. It doesn’t try to explain codecarbon’s own measurement
-internals in depth – see [codecarbon’s
-docs](https://docs.codecarbon.io/) for that.
+internals in depth; [codecarbon’s docs](https://docs.codecarbon.io/)
+cover that.
 
 ## One-time setup
 
@@ -31,8 +31,8 @@ the `r-codecarbon` environment automatically.
 
 Wrap whatever you want measured in
 [`with_emissions_tracked()`](https://beabock.github.io/CodeCarbonR/reference/with_emissions_tracked.md),
-and pass a 3-letter `country_iso_code` – carbon intensity varies
-enormously by country’s grid mix, so this is required rather than
+and pass a 3-letter `country_iso_code`. Carbon intensity varies
+enormously with a country’s grid mix, so this is required rather than
 defaulted:
 
 ``` r
@@ -115,7 +115,49 @@ and they print under the emissions summary.
 also takes a plain number in mg, g, kg (the default) or tonnes, such as
 `compare_emissions(0.91, unit = "g")`. See
 [`?compare_emissions`](https://beabock.github.io/CodeCarbonR/reference/compare_emissions.md)
-for the factors and their sources.
+for the factors and their sources. These comparisons are new in version
+0.2.0; if CRAN still lists 0.1.1, install the development version with
+`pak::pak("beabock/CodeCarbonR")`.
+
+## Reporting the result
+
+[`emissions_statement()`](https://beabock.github.io/CodeCarbonR/reference/emissions_statement.md)
+turns a result into a sentence for the methods or results section of a
+paper, with the electricity used, the estimated emissions, the runtime,
+the grid and the package versions:
+
+``` r
+
+emissions_statement(result)
+```
+
+[`emissions_on_other_grids()`](https://beabock.github.io/CodeCarbonR/reference/emissions_on_other_grids.md)
+keeps the measured electricity and shows what it would emit on other
+countries’ grids, which is often the biggest lever on a footprint:
+
+``` r
+
+emissions_on_other_grids(result)
+```
+
+## Tracking chunks in R Markdown and Quarto
+
+To measure the chunks of a report, call
+[`track_chunk_emissions()`](https://beabock.github.io/CodeCarbonR/reference/track_chunk_emissions.md)
+in a setup chunk and add `track_emissions = TRUE` to the chunks you want
+measured, or pass `all_chunks = TRUE` to measure every chunk. A short
+line with each chunk’s energy and emissions appears under it, and
+[`chunk_emissions()`](https://beabock.github.io/CodeCarbonR/reference/chunk_emissions.md)
+returns them all for a table or a total:
+
+``` r
+
+track_chunk_emissions(country_iso_code = "USA")
+
+# In a later chunk header: {r fit-model, track_emissions = TRUE}
+
+chunk_emissions()
+```
 
 ## Tracking several phases separately
 
@@ -141,10 +183,18 @@ training_emissions <- training_tracker$stop()
 
 Note that’s *two* tracker instances, one per phase, not one instance
 restarted. Restarting a single tracker instance after `$stop()` doesn’t
-give you an independent measurement for the second phase – see
+give you an independent measurement for the second phase. See
 [`?carbon_tracker`](https://beabock.github.io/CodeCarbonR/reference/carbon_tracker.md)
 for why, and `output_dir` if you want the CSV to land somewhere other
 than the working directory.
+
+[`read_emissions_log()`](https://beabock.github.io/CodeCarbonR/reference/read_emissions_log.md)
+reads that CSV back as one row per phase and prints the totals:
+
+``` r
+
+read_emissions_log("emissions_log")
+```
 
 ## How accurate is this?
 
