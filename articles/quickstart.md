@@ -108,8 +108,12 @@ compare_emissions(result)
 #>   2.2 seconds of CO2 uptake by one young city tree
 ```
 
-It also takes a plain number in mg, g, kg (the default) or tonnes, such
-as `compare_emissions(0.91, unit = "g")`. See
+To get them every time, pass `compare = TRUE` to
+[`with_emissions_tracked()`](https://beabock.github.io/CodeCarbonR/reference/with_emissions_tracked.md),
+and they print under the emissions summary.
+[`compare_emissions()`](https://beabock.github.io/CodeCarbonR/reference/compare_emissions.md)
+also takes a plain number in mg, g, kg (the default) or tonnes, such as
+`compare_emissions(0.91, unit = "g")`. See
 [`?compare_emissions`](https://beabock.github.io/CodeCarbonR/reference/compare_emissions.md)
 for the factors and their sources.
 

@@ -70,6 +70,10 @@ compare_emissions(0.91, unit = "g")
 #>   6 seconds of electricity for an average US home
 ```
 
+Or ask for them up front with
+`with_emissions_tracked(..., compare = TRUE)`, which prints the
+comparisons under the emissions summary.
+
 For longer-running or multi-step tracking, use
 [`carbon_tracker()`](https://beabock.github.io/CodeCarbonR/reference/carbon_tracker.md)
 directly:

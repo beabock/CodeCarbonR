@@ -5,7 +5,7 @@ Track emissions for a single block of code
 ## Usage
 
 ``` r
-with_emissions_tracked(expr, country_iso_code = NULL, ...)
+with_emissions_tracked(expr, country_iso_code = NULL, compare = FALSE, ...)
 ```
 
 ## Arguments
@@ -21,6 +21,13 @@ with_emissions_tracked(expr, country_iso_code = NULL, ...)
   [`list_carbon_tracker_countries()`](https://beabock.github.io/CodeCarbonR/reference/list_carbon_tracker_countries.md)
   for the supported codes.
 
+- compare:
+
+  If `TRUE`, also put the emissions next to everyday things, such as
+  miles driven or smartphone charges, using
+  [`compare_emissions()`](https://beabock.github.io/CodeCarbonR/reference/compare_emissions.md).
+  They print under the summary and are kept in `$comparison`.
+
 - ...:
 
   Passed to
@@ -29,7 +36,8 @@ with_emissions_tracked(expr, country_iso_code = NULL, ...)
 ## Value
 
 A `carbon_emissions_result`: `$result` holds the value of `expr`,
-`$emissions` holds the `carbon_emissions` object.
+`$emissions` holds the `carbon_emissions` object, and `$comparison`
+holds the everyday comparisons when `compare = TRUE`.
 
 ## Examples
 
@@ -41,7 +49,8 @@ if (carbon_tracker_ready()) {
   out <- with_emissions_tracked(
     Sys.sleep(1),
     country_iso_code = "USA",
-    output_dir = tempdir()
+    output_dir = tempdir(),
+    compare = TRUE
   )
   print(out)
 }

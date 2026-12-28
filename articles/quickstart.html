@@ -150,8 +150,11 @@ things, and takes tracker output directly:</p>
 <span><span class="co">#&gt;   3.9 seconds of a 10 W LED bulb on the average US grid</span></span>
 <span><span class="co">#&gt;   0.43 seconds of streaming video</span></span>
 <span><span class="co">#&gt;   2.2 seconds of CO2 uptake by one young city tree</span></span></code></pre></div>
-<p>It also takes a plain number in mg, g, kg (the default) or tonnes,
-such as <code>compare_emissions(0.91, unit = "g")</code>. See
+<p>To get them every time, pass <code>compare = TRUE</code> to
+<code><a href="../reference/with_emissions_tracked.html">with_emissions_tracked()</a></code>, and they print under the
+emissions summary. <code><a href="../reference/compare_emissions.html">compare_emissions()</a></code> also takes a plain
+number in mg, g, kg (the default) or tonnes, such as
+<code>compare_emissions(0.91, unit = "g")</code>. See
 <code><a href="../reference/compare_emissions.html">?compare_emissions</a></code> for the factors and their sources.</p>
 </div>
 <div class="section level2">
