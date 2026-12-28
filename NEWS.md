@@ -5,6 +5,10 @@
   streaming video. It takes a number in mg, g, kg or tonnes, or tracker
   output directly. Factors come from the US EPA Greenhouse Gas
   Equivalencies Calculator, the IEA and Poore and Nemecek (2018).
+- `with_emissions_tracked()` gains `compare = TRUE`, which prints the
+  same everyday comparisons under the emissions summary. Tracker output
+  from `$stop()` can show them with `print(x, compare = TRUE)`. Default
+  output is unchanged.
 - The website's energy calculator has a matching box for comparing any
   CO2e amount.
 

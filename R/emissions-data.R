@@ -37,12 +37,24 @@ find_hardware <- function(py_tracker, class_suffix) {
   NULL
 }
 
+#' Print tracker output
+#'
+#' @param x A `carbon_emissions` object.
+#' @param compare If `TRUE`, also print everyday comparisons from
+#'   [compare_emissions()].
+#' @param ... Not used.
+#' @return `x`, invisibly.
+#' @keywords internal
 #' @export
-print.carbon_emissions <- function(x, ...) {
+print.carbon_emissions <- function(x, compare = FALSE, ...) {
   cat("Carbon emissions:", format(x$emissions, scientific = TRUE), "kg CO2e\n")
   cat("Energy consumed: ", format(x$energy_consumed, scientific = TRUE), "kWh\n")
   cat("Duration:        ", round(x$duration, 1), "s\n")
   cat("CPU tracking:    ", x$cpu_tracking, "\n")
+  if (compare) {
+    cat("\n")
+    print(compare_emissions(x))
+  }
   invisible(x)
 }
 

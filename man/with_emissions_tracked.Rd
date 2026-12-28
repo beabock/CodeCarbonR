@@ -4,7 +4,7 @@
 \alias{with_emissions_tracked}
 \title{Track emissions for a single block of code}
 \usage{
-with_emissions_tracked(expr, country_iso_code = NULL, ...)
+with_emissions_tracked(expr, country_iso_code = NULL, compare = FALSE, ...)
 }
 \arguments{
 \item{expr}{Code to run and measure.}
@@ -13,11 +13,17 @@ with_emissions_tracked(expr, country_iso_code = NULL, ...)
 intensity, e.g. \code{"USA"}. Call \code{\link[=list_carbon_tracker_countries]{list_carbon_tracker_countries()}} for the
 supported codes.}
 
+\item{compare}{If \code{TRUE}, also put the emissions next to everyday
+things, such as miles driven or smartphone charges, using
+\code{\link[=compare_emissions]{compare_emissions()}}. They print under the summary and are kept in
+\verb{$comparison}.}
+
 \item{...}{Passed to \code{\link[=carbon_tracker]{carbon_tracker()}}.}
 }
 \value{
 A \code{carbon_emissions_result}: \verb{$result} holds the value of \code{expr},
-\verb{$emissions} holds the \code{carbon_emissions} object.
+\verb{$emissions} holds the \code{carbon_emissions} object, and \verb{$comparison}
+holds the everyday comparisons when \code{compare = TRUE}.
 }
 \description{
 Track emissions for a single block of code
@@ -30,7 +36,8 @@ if (carbon_tracker_ready()) {
   out <- with_emissions_tracked(
     Sys.sleep(1),
     country_iso_code = "USA",
-    output_dir = tempdir()
+    output_dir = tempdir(),
+    compare = TRUE
   )
   print(out)
 }

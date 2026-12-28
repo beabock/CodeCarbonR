@@ -32,3 +32,20 @@ test_that("zero prints a short message and bad input errors", {
   expect_error(compare_emissions("a"), "single non-negative number")
   expect_error(compare_emissions(c(1, 2)), "single non-negative number")
 })
+
+test_that("tracker output can print its comparisons", {
+  fake <- structure(
+    list(emissions = 0.0032, energy_consumed = 0.01, duration = 60, cpu_tracking = "estimated (CPU load x TDP)"),
+    class = "carbon_emissions"
+  )
+  expect_output(print(fake, compare = TRUE), "3.2 g CO2e is about the same as")
+  expect_false(any(grepl("about the same as", capture.output(print(fake)))))
+
+  plain <- new_carbon_emissions_result(1, fake)
+  expect_null(plain$comparison)
+  expect_false(any(grepl("about the same as", capture.output(print(plain)))))
+
+  compared <- new_carbon_emissions_result(1, fake, compare = TRUE)
+  expect_s3_class(compared$comparison, "emissions_comparison")
+  expect_output(print(compared), "43 feet driven in a typical gasoline car")
+})
