@@ -11,8 +11,6 @@ template:
     image:
       src: man/figures/card.png
       alt: "CodeCarbonR: energy and carbon tracking for R code"
-    twitter:
-      card: summary_large_image
 
 navbar:
   structure:
