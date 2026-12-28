@@ -1,5 +1,6 @@
 # CodeCarbonR 0.2.0
 
+- Added Dylan Van Bramer's ORCID iD to the package and citation metadata.
 - New `compare_emissions()` puts an amount of CO2e next to everyday
   things, such as miles driven, smartphone charges and minutes of
   streaming video. It takes a number in mg, g, kg or tonnes, or tracker

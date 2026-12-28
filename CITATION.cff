@@ -11,6 +11,7 @@ authors:
     orcid: "https://orcid.org/0009-0007-2048-8268"
   - family-names: Van Bramer
     given-names: Dylan
+    orcid: "https://orcid.org/0009-0005-1866-4061"
 type: software
 license: MIT
 repository-code: "https://github.com/beabock/CodeCarbonR"
