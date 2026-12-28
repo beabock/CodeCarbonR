@@ -45,6 +45,7 @@
 <li>New <code><a href="../reference/read_emissions_log.html">read_emissions_log()</a></code> reads a tracker’s <code>emissions.csv</code> as a data frame and prints the totals across runs. <code><a href="../reference/compare_emissions.html">compare_emissions()</a></code> and <code><a href="../reference/emissions_statement.html">emissions_statement()</a></code> accept it.</li>
 <li>New <code><a href="../reference/emissions_on_other_grids.html">emissions_on_other_grids()</a></code> shows what a run’s measured electricity would emit on other countries’ grids.</li>
 <li>New <code><a href="../reference/track_chunk_emissions.html">track_chunk_emissions()</a></code> measures R Markdown and Quarto chunks marked <code>track_emissions = TRUE</code> (or every chunk), and <code><a href="../reference/chunk_emissions.html">chunk_emissions()</a></code> collects the results.</li>
+<li>Printed tracker output and <code><a href="../reference/emissions_statement.html">emissions_statement()</a></code> now say what the estimate leaves out: cooling and data center overhead (unless a <code>pue</code> above 1 is set), disk, network, displays and other peripherals, and the emissions from making the hardware. Tracker output also keeps this in <code>$not_included</code>.</li>
 <li>The website’s energy calculator has a matching box for comparing any CO2e amount.</li>
 </ul></div>
     <div class="section level2">

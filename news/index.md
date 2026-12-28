@@ -36,6 +36,12 @@
   (or every chunk), and
   [`chunk_emissions()`](https://beabock.github.io/CodeCarbonR/reference/chunk_emissions.md)
   collects the results.
+- Printed tracker output and
+  [`emissions_statement()`](https://beabock.github.io/CodeCarbonR/reference/emissions_statement.md)
+  now say what the estimate leaves out: cooling and data center overhead
+  (unless a `pue` above 1 is set), disk, network, displays and other
+  peripherals, and the emissions from making the hardware. Tracker
+  output also keeps this in `$not_included`.
 - The website’s energy calculator has a matching box for comparing any
   CO2e amount.
 

@@ -76,6 +76,9 @@ result
 #> Energy consumed:  1.15e-05 kWh
 #> Duration:         2.1 s
 #> CPU tracking:     estimated (CPU load x TDP)
+#> Not included:     cooling and data center overhead (PUE); disk, network,
+#>                   displays and other peripherals; emissions from making the
+#>                   hardware
 
 result$result
 #> [1] 50000005000000
