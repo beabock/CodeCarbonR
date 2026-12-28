@@ -5,6 +5,25 @@ and getting it onto CRAN. Steps marked **(you)** need the maintainer's own
 login or account: account creation, OAuth grants, and pressing "publish"
 on an external service.
 
+## 0.2.0 checklist
+
+- [x] `DESCRIPTION` version 0.2.0 and `NEWS.md` heading retitled.
+- [x] `cran-comments.md` has a 0.2.0 section; its test results still
+      need filling in.
+- [ ] **(you)** Run `devtools::check(args = "--as-cran")`,
+      `devtools::check_win_devel()` and `rhub::rhub_check()`, and record
+      the results in `cran-comments.md`.
+- [ ] **(you)** Submit with `devtools::submit_cran()` and confirm the
+      email CRAN sends to the maintainer address.
+- [ ] **(you)** After acceptance, tag `v0.2.0` and publish a GitHub
+      release so Zenodo archives it.
+- [ ] Update `CITATION.cff` (`version: 0.2.0`, `date-released`, and the
+      new version DOI from Zenodo).
+- [ ] Once CRAN lists 0.2.0, remove the development version notes from
+      `README.md` and `vignettes/quickstart.Rmd`, then bump `DESCRIPTION`
+      to 0.2.0.9000 with a new `# CodeCarbonR (development version)`
+      heading in `NEWS.md`.
+
 ## 1. Pre-release checklist
 
 - [x] `DESCRIPTION`: bump `Version:` from `0.0.0.9000` to a real release

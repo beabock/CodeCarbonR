@@ -1,5 +1,31 @@
 # CRAN comments
 
+## Update (0.1.1 -> 0.2.0)
+
+This release adds new functions and makes no breaking changes:
+`compare_emissions()`, `emissions_statement()`, `read_emissions_log()`,
+`emissions_on_other_grids()`, `track_chunk_emissions()` and
+`chunk_emissions()`, plus a `compare` argument to
+`with_emissions_tracked()` that defaults to `FALSE`. The new functions
+that read tracker output work without Python, so their examples run on
+CRAN; the ones that need codecarbon keep the existing
+`carbon_tracker_ready()` guard.
+
+### Test environments
+
+* GitHub Actions: Windows, macOS and Ubuntu (R release), R CMD check and
+  testthat.
+* Local Ubuntu 24.04, R 4.3.3: R CMD check --as-cran with 0 errors. Its
+  notes and one warning came from that machine having no internet access
+  (URL checks) and no en_US.UTF-8 locale, so it needs rerunning on a
+  normal machine.
+* To fill in before submitting: `devtools::check_win_devel()` and
+  `rhub::rhub_check()` results.
+
+### R CMD check results
+
+To fill in from `R CMD check --as-cran` on the final tarball.
+
 ## Update (0.1.0 -> 0.1.1)
 
 This is a metadata-only update; there are no code changes. CodeCarbonR

@@ -25,9 +25,9 @@ Install the released version from CRAN:
 install.packages("CodeCarbonR")
 ```
 
-`compare_emissions()` and the `compare` option are new in the development
-version. Until they reach CRAN, install the development version from
-GitHub:
+`compare_emissions()`, `emissions_statement()` and the other reporting
+functions are new in version 0.2.0. If CRAN still lists 0.1.1, install the
+development version from GitHub:
 
 ```r
 # install.packages("pak")

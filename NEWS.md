@@ -1,4 +1,4 @@
-# CodeCarbonR (development version)
+# CodeCarbonR 0.2.0
 
 - New `compare_emissions()` puts an amount of CO2e next to everyday
   things, such as miles driven, smartphone charges and minutes of

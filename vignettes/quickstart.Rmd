@@ -111,8 +111,8 @@ To get them every time, pass `compare = TRUE` to
 `with_emissions_tracked()`, and they print under the emissions summary.
 `compare_emissions()` also takes a plain number in mg, g, kg (the default)
 or tonnes, such as `compare_emissions(0.91, unit = "g")`. See `?compare_emissions` for
-the factors and their sources. These comparisons are new in the
-development version, so until they reach CRAN, install it with
+the factors and their sources. These comparisons are new in version
+0.2.0; if CRAN still lists 0.1.1, install the development version with
 `pak::pak("beabock/CodeCarbonR")`.
 
 ## Reporting the result
