@@ -1,5 +1,17 @@
 # Changelog
 
+## CodeCarbonR (development version)
+
+- New
+  [`compare_emissions()`](https://beabock.github.io/CodeCarbonR/reference/compare_emissions.md)
+  puts an amount of CO2e next to everyday things, such as miles driven,
+  smartphone charges and minutes of streaming video. It takes a number
+  in mg, g, kg or tonnes, or tracker output directly. Factors come from
+  the US EPA Greenhouse Gas Equivalencies Calculator, the IEA and Poore
+  and Nemecek (2018).
+- The website’s energy calculator has a matching box for comparing any
+  CO2e amount.
+
 ## CodeCarbonR 0.1.1
 
 CRAN release: 2026-09-21

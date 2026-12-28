@@ -81,6 +81,9 @@ Unitmg g kg tonnes (t)
 CodeCarbonR prints emissions in kg, often in scientific notation. You
 can type that as is: 9.1e-4 kg is the same as 0.91 g.
 
+In R, `compare_emissions()` gives the same list for any amount or
+tracker result.
+
 Comparisons that run on electricity use the US average grid from EPA
 (394 g CO2 per kWh). The calculator above uses the grid you pick.
 

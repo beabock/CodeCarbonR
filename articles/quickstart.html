@@ -19,7 +19,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">CodeCarbonR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.1</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.1.9000</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -139,6 +139,22 @@ actually used rather than silently reporting a number without telling
 you how it was derived.</p>
 </div>
 <div class="section level2">
+<h2 id="putting-the-number-in-context">Putting the number in context<a class="anchor" aria-label="anchor" href="#putting-the-number-in-context"></a>
+</h2>
+<p>A few milligrams of CO2e is hard to picture.
+<code><a href="../reference/compare_emissions.html">compare_emissions()</a></code> puts any amount next to everyday
+things, and takes tracker output directly:</p>
+<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="../reference/compare_emissions.html">compare_emissions</a></span><span class="op">(</span><span class="va">result</span><span class="op">)</span></span>
+<span><span class="co">#&gt; 4.3 mg CO2e is about the same as:</span></span>
+<span><span class="co">#&gt;   3.9 seconds of a 10 W LED bulb on the average US grid</span></span>
+<span><span class="co">#&gt;   0.43 seconds of streaming video</span></span>
+<span><span class="co">#&gt;   2.2 seconds of CO2 uptake by one young city tree</span></span></code></pre></div>
+<p>It also takes a plain number in mg, g, kg (the default) or tonnes,
+such as <code>compare_emissions(0.91, unit = "g")</code>. See
+<code><a href="../reference/compare_emissions.html">?compare_emissions</a></code> for the factors and their sources.</p>
+</div>
+<div class="section level2">
 <h2 id="tracking-several-phases-separately">Tracking several phases separately<a class="anchor" aria-label="anchor" href="#tracking-several-phases-separately"></a>
 </h2>
 <p>For a longer-running job, or one you want to break into phases
@@ -146,7 +162,7 @@ measured independently, use <code><a href="../reference/carbon_tracker.html">car
 instead of <code><a href="../reference/with_emissions_tracked.html">with_emissions_tracked()</a></code>. Each
 <code>$start()</code>/<code>$stop()</code> pair appends one row to
 <code>emissions.csv</code>:</p>
-<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">data_tracker</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/carbon_tracker.html">carbon_tracker</a></span><span class="op">(</span>country_iso_code <span class="op">=</span> <span class="st">"USA"</span>, output_dir <span class="op">=</span> <span class="st">"emissions_log"</span><span class="op">)</span></span>
 <span><span class="va">data_tracker</span><span class="op">$</span><span class="fu">start</span><span class="op">(</span><span class="op">)</span></span>
 <span><span class="co"># ... load/prepare data ...</span></span>
