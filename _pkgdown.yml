@@ -28,6 +28,10 @@ reference:
   contents:
   - with_emissions_tracked
   - carbon_tracker
+- title: Put results in context
+  desc: Compare an amount of CO2e with everyday things
+  contents:
+  - compare_emissions
 - title: Reference data
   contents:
   - list_carbon_tracker_countries

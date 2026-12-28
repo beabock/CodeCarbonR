@@ -54,6 +54,20 @@ result$result
 world-average carbon intensity if it's left unset. Call
 `list_carbon_tracker_countries()` for the supported codes.
 
+To put a result in everyday terms, pass it to `compare_emissions()`. It
+also takes a plain number, in kg unless you say otherwise:
+
+```r
+compare_emissions(0.91, unit = "g")
+#> 0.91 g CO2e is about the same as:
+#>   12 feet driven in a typical gasoline car
+#>   7.3% of one smartphone charge
+#>   14 minutes of a 10 W LED bulb on the average US grid
+#>   1.5 minutes of streaming video
+#>   8 minutes of CO2 uptake by one young city tree
+#>   6 seconds of electricity for an average US home
+```
+
 For longer-running or multi-step tracking, use `carbon_tracker()` directly:
 
 ```r
