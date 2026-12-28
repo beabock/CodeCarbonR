@@ -62,14 +62,15 @@
 #calc .sugg button{display:flex;justify-content:space-between;gap:.5rem;text-align:left}
 #calc .result{position:sticky;top:5rem}
 @media(max-width:991.98px){#calc .result{position:static}}
-#calc .big{font-size:2.4rem;font-weight:700;line-height:1;color:var(--bs-heading-color)}
+#compare .cmp .muted{color:var(--bs-secondary-color)}
+#calc .big,#compare .big{font-size:2.4rem;font-weight:700;line-height:1;color:var(--bs-heading-color)}
 #calc .stack{display:flex;height:1.1rem;border-radius:var(--bs-border-radius);overflow:hidden;background:var(--bs-secondary-bg)}
 #calc .stack i{display:block;height:100%}
 #calc .keys{display:flex;flex-wrap:wrap;gap:.25rem 1rem;font-size:.85rem;color:var(--bs-secondary-color);margin-top:.35rem}
 #calc .keys b{display:inline-block;width:.65rem;height:.65rem;border-radius:2px;margin-right:.3rem}
-#calc .cmp{list-style:none;padding:0;margin:1rem 0 0}
-#calc .cmp li{display:grid;grid-template-columns:auto 1fr;gap:.75rem;align-items:baseline;border-top:1px solid var(--bs-border-color);padding:.45rem 0}
-#calc .cmp strong{font-size:1.15rem;white-space:nowrap;color:var(--bs-heading-color)}
+#calc .cmp,#compare .cmp{list-style:none;padding:0;margin:1rem 0 0}
+#calc .cmp li,#compare .cmp li{display:grid;grid-template-columns:auto 1fr;gap:.75rem;align-items:baseline;border-top:1px solid var(--bs-border-color);padding:.45rem 0}
+#calc .cmp strong,#compare .cmp strong{font-size:1.15rem;white-space:nowrap;color:var(--bs-heading-color)}
 #calc .bar{display:grid;grid-template-columns:minmax(0,8.5em) minmax(0,1fr) auto;gap:.6rem;align-items:center;font-size:.9rem;margin:.3rem 0}
 #calc .bar .t{background:var(--bs-secondary-bg);border-radius:4px;height:.8rem;overflow:hidden}
 #calc .bar .t i{display:block;height:100%;background:var(--bs-gray-500);border-radius:4px}
@@ -85,6 +86,7 @@
     </div>
 
 <p>Estimate how much electricity an analysis uses and the emissions that come with it. Pick the hardware, the runtime and where it runs. The calculator follows codecarbon's estimation method, the same engine CodeCarbonR uses, so you can report energy next to accuracy and runtime.</p>
+<p>Already have a number, for example from CodeCarbonR? <a href="#compare-a-number">Compare it to everyday things</a>.</p>
 
 <div class="section level2" id="calc">
 <h2 id="calculator">Calculator<a class="anchor" aria-label="anchor" href="#calculator"></a></h2>
@@ -169,6 +171,32 @@
 </div>
 </div>
 
+<div class="section level2" id="compare">
+<h2 id="compare-a-number">Compare an emissions number<a class="anchor" aria-label="anchor" href="#compare-a-number"></a></h2>
+<p>Enter any amount of CO2 equivalent to see it next to everyday things. Comparisons that would read as a tiny fraction are left out, so the list changes with the size of the number.</p>
+<div class="row g-4">
+<form class="col-lg-6" id="cf" autocomplete="off">
+<div class="row g-2">
+<div class="col-7"><label class="form-label" for="c_v">Emissions, CO2 equivalent</label><input class="form-control" id="c_v" type="number" min="0" step="any" inputmode="decimal" value="0.91"></div>
+<div class="col-5"><label class="form-label" for="c_u">Unit</label><select class="form-select" id="c_u">
+<option value="0.000001">mg</option>
+<option value="0.001" selected>g</option>
+<option value="1">kg</option>
+<option value="1000">tonnes (t)</option>
+</select></div>
+</div>
+<p class="form-text">CodeCarbonR prints emissions in kg, often in scientific notation. You can type that as is: 9.1e-4 kg is the same as 0.91 g.</p>
+<p class="form-text">Comparisons that run on electricity use the US average grid from EPA (394 g CO2 per kWh). The calculator above uses the grid you pick.</p>
+</form>
+<div class="col-lg-6">
+<div class="card" aria-live="polite"><div class="card-body">
+<div class="big text-primary" id="c_big">0</div><div class="text-body-secondary small" id="c_big_u">g CO2 equivalent</div>
+<ul class="cmp" id="c_cmp"></ul>
+</div></div>
+</div>
+</div>
+</div>
+
 <div class="section level2">
 <h2 id="how-the-estimate-works">How the estimate works<a class="anchor" aria-label="anchor" href="#how-the-estimate-works"></a></h2>
 <p><strong>emissions = (CPU + RAM + GPU power) × hours × PUE × carbon intensity</strong></p>
@@ -203,12 +231,12 @@ result</code></pre></div>
 <li>codecarbon 3.3.3 data files: cpu_power.csv (CPU TDPs), global_energy_mix.json (country carbon intensity, mostly 2025), cloud/impact.csv (Google Cloud regions). Read Dec 22, 2026. <a href="https://github.com/mlco2/codecarbon" class="external-link">github.com/mlco2/codecarbon</a></li>
 <li>NVIDIA datasheets for maximum GPU power: <a href="https://nvidia.com/content/dam/en-zz/Solutions/Data-Center/a100/pdf/nvidia-a100-datasheet-us-nvidia-1758950-r4-web.pdf" class="external-link">A100</a>, <a href="https://www.nvidia.com/en-us/data-center/h100/" class="external-link">H100</a>, <a href="https://images.nvidia.com/content/technologies/volta/pdf/tesla-volta-v100-datasheet-letter-fnl-web.pdf" class="external-link">V100</a>, <a href="https://nvidia.com/content/dam/en-zz/Solutions/Data-Center/tesla-t4/t4-tensor-core-product-brief.pdf" class="external-link">T4</a>, L4 (72 W, NVIDIA L4 datasheet).</li>
 <li>Uptime Institute Global Data Center Survey 2025: weighted average annual PUE of 1.54. <a href="https://datacenter.uptimeinstitute.com/rs/711-RIA-145/images/2025.Annual.Survey.Report.pdf?version=0" class="external-link">uptimeinstitute.com</a></li>
-<li>US EPA: a typical passenger vehicle emits about 400 g of CO2 per mile. <a href="https://www.epa.gov/greenvehicles/greenhouse-gas-emissions-typical-passenger-vehicle" class="external-link">epa.gov</a></li>
+<li>US EPA Greenhouse Gas Equivalencies Calculator, page updated Aug 4, 2026: 393 g CO2e per mile for an average gasoline passenger vehicle (22.8 miles per gallon); 8,887 g CO2 per gallon of gasoline burned; 12.4 g CO2 per smartphone charged; 4.798 tonnes CO2 for one US home's electricity for a year; 394 g CO2 per kWh of US electricity (eGRID 2022 national average); 60 kg CO2 taken up per year by one urban tree seedling, averaged over its first 10 years. <a href="https://www.epa.gov/energy/ghg-equivalencies-calculator-calculations-and-references" class="external-link">epa.gov</a></li>
 <li>US EIA: an average US home used 10,791 kWh of electricity in 2022. <a href="https://www.eia.gov/tools/FAQs/faq.php?id=97&amp;t=3" class="external-link">eia.gov</a></li>
 <li>Poore, J. and Nemecek, T. (2018). Reducing food's environmental impacts through producers and consumers. Science 360: 987 to 992. Mean lifecycle emissions per kg of food: beef from a beef herd 99.48 kg CO2e, dark chocolate 46.65 kg CO2e. Footprints vary widely between farms, and beef from dairy herds averages 33.3 kg CO2e. Via <a href="https://ourworldindata.org/grapher/ghg-per-kg-poore" class="external-link">Our World in Data</a>.</li>
-<li>US EPA Greenhouse Gas Equivalencies Calculator: 12.4 g CO2 per smartphone charged. <a href="https://www.epa.gov/energy/ghg-equivalencies-calculator-calculations-and-references" class="external-link">epa.gov</a></li>
 <li>IEA: about 36 g CO2 per hour of streaming video, a 2019 global average that depends heavily on device, network and grid. <a href="https://www.iea.org/commentaries/the-carbon-footprint-of-streaming-video-fact-checking-the-headlines" class="external-link">iea.org</a></li>
-<li>The 10 W LED bulb comparison is simple arithmetic for scale, not a sourced figure.</li>
+<li>The 10 W LED bulb comparison is simple arithmetic for scale, not a sourced figure. In the calculator it uses the energy of the run; for an entered number it uses the EPA US grid average above.</li>
+<li>Some factors count CO2 only and others CO2 equivalent. At the scale of these comparisons the difference is small, so both are treated alike.</li>
 </ol>
 <p class="form-text">Estimates only. Real draw depends on the workload, cooling and the hour of day on the grid.</p>
 </div>
@@ -252,7 +280,7 @@ const PRESETS=[
  {name:"Parameter sweep in the cloud",cpu_q:"AMD EPYC 7543",cpu_tdp:225,cpu_n:1,cpu_mode:"load",cpu_load:90,ram_gb:64,arm:false,gpu_m:"none",gpu_n:0,gpu_w:0,gpu_u:100,hrs:1.5,runs:50,loc:"g:us-central1",pue:"1"}
 ];
 const COMPARE=["NOR","FRA","SWE","BRA","GBR","USA","CHN","IND","ZAF"];
-const EPA_G_PER_MILE=400, EIA_HOME_KWH=10791, WORLD=475;
+const EPA_G_PER_MILE=393, EPA_G_PER_GAL=8887, EPA_HOME_KG_YR=4798, EPA_TREE_KG_YR=60, EPA_GRID_KG_KWH=0.394, EIA_HOME_KWH=10791, WORLD=475;
 const STEAK_KG=0.227*99.48, CHOC_KG=0.1*46.65, PHONE_KG=0.0124, STREAM_KG=0.036;
 
 // location options
@@ -305,10 +333,41 @@ function fmtE(kwh){
 function fmtC(kg){
  if(kg<1)return [ +(kg*1000).toPrecision(3)+"", "g CO2 equivalent"];
  if(kg<1000)return [ +kg.toPrecision(3)+"", "kg CO2 equivalent"];
- return [ +(kg/1000).toPrecision(3)+"", "tonnes CO2 equivalent"];
+ const t=+(kg/1000).toPrecision(3)+"";return [t, (t==="1"?"tonne":"tonnes")+" CO2 equivalent"];
 }
 const nice=x=>x>=100?Math.round(x).toLocaleString("en-US"):x>=1?(+x.toPrecision(2)).toLocaleString("en-US"):+x.toPrecision(2)+"";
 function kgTxt(kg){const [n,u]=fmtC(kg);return n+" "+u.split(" ")[0]}
+const word=(n,one,many)=>n==="1"?one:many;
+function span(sec){
+ if(sec<0.1)return null;
+ for(const [s,one,many] of [[31536000,"year","years"],[86400,"day","days"],[3600,"hour","hours"],[60,"minute","minutes"],[1,"second","seconds"]]){
+  if(sec>=s||s===1){const n=nice(sec/s);return [n,word(n,one,many)]}
+ }
+}
+const timeRow=(sec,what)=>{const t=span(sec);return t&&[t[0],t[1]+" "+what]};
+const CMP={
+ drive(kg){const mi=kg*1000/EPA_G_PER_MILE;if(mi>=0.1){const n=nice(mi);return [n,word(n,"mile","miles")+" driven in a typical gasoline car"]}const ft=mi*5280;if(ft<0.1)return null;const n=nice(ft);return [n,word(n,"foot","feet")+" driven in a typical gasoline car"]},
+ phone(kg){const c=kg/PHONE_KG;if(c>=1){const n=nice(c);return [n,word(n,"smartphone charge","smartphone charges")]}return c>=0.01?[nice(c*100)+"%","of one smartphone charge"]:null},
+ stream(kg){return timeRow(kg/STREAM_KG*3600,"of streaming video")},
+ tree(kg){return timeRow(kg/EPA_TREE_KG_YR*31536000,"of CO2 uptake by one young city tree")},
+ bulb(kwh,grid){return timeRow(kwh/0.01*3600,"of a 10 W LED bulb"+(grid?" on the average US grid":""))},
+ homeKwh(kwh){return timeRow(kwh/EIA_HOME_KWH*31536000,"of electricity for an average US home")},
+ homeKg(kg){return timeRow(kg/EPA_HOME_KG_YR*31536000,"of electricity for an average US home")},
+ gas(kg){const gal=kg*1000/EPA_G_PER_GAL;let n,u;if(gal>=1){n=nice(gal);u=word(n,"gallon","gallons")}else if(gal*16>=1){n=nice(gal*16);u=word(n,"cup","cups")}else{if(gal*768<0.1)return null;n=nice(gal*768);u=word(n,"teaspoon","teaspoons")}return [n,u+" of gasoline burned"]},
+ beef(kg){const s=kg/STEAK_KG;if(s>=1){const n=nice(s);return [n,word(n,"half-pound beef steak","half-pound beef steaks")+" from beef-herd cattle"]}const g=kg/99.48*1000;return g>=1?[nice(g),"grams of beef from beef-herd cattle"]:null},
+ choc(kg){const b=kg/CHOC_KG;if(b>=1){const n=nice(b);return [n,word(n,"dark chocolate bar","dark chocolate bars")+" of 100 g each"]}const g=kg/46.65*1000;return g>=1?[nice(g),"grams of dark chocolate"]:null}
+};
+const cmpList=rows=>rows.filter(Boolean).map(c=>`<li><strong>${c[0]}</strong><span>${c[1]}</span></li>`).join("");
+function compareTyped(){
+ const v=parseFloat($("c_v").value),kg=isFinite(v)&&v>0?v*parseFloat($("c_u").value):0;
+ const [n,u]=kg&&kg<1e-5?[+(kg*1e6).toPrecision(3)+"","mg CO2 equivalent"]:fmtC(kg);$("c_big").textContent=kg?n:"0";$("c_big_u").textContent=u;
+ if(!kg){$("c_cmp").innerHTML='<li><span class="muted">Enter an amount above zero.</span></li>';return}
+ $("c_cmp").innerHTML=cmpList([CMP.drive(kg),CMP.phone(kg),CMP.bulb(kg/EPA_GRID_KG_KWH,true),CMP.stream(kg),CMP.tree(kg),CMP.homeKg(kg),CMP.gas(kg),CMP.beef(kg),CMP.choc(kg)]);
+}
+$("cf").addEventListener("input",compareTyped);
+$("cf").addEventListener("change",compareTyped);
+$("cf").addEventListener("submit",e=>e.preventDefault());
+compareTyped();
 
 function calc(){
  const mode=$("cpu_mode").value;$("loadbox").hidden=mode!=="load";
@@ -331,16 +390,7 @@ function calc(){
  const tot=parts.reduce((s,p)=>s+p[1],0)||1;
  $("o_stack").innerHTML=parts.map(p=>`<i style="width:${p[1]/tot*100}%;background:${p[2]}" title="${p[0]}"></i>`).join("");
  $("o_keys").innerHTML=parts.map(p=>`<span><b style="background:${p[2]}"></b>${p[0]} ${Math.round(p[1]/tot*100)}%</span>`).join("");
- const miles=kg*1000/EPA_G_PER_MILE, home=kwh/EIA_HOME_KWH*365, bulb=kwh/0.01;
- $("o_cmp").innerHTML=[
-  [nice(miles),"miles",`of driving a typical passenger car (EPA, 400 g CO2 per mile)`],
-  [nice(home),"days",`of electricity for an average US home (EIA)`],
-  [nice(bulb),"hours",`of a 10 W LED bulb`],
-  [nice(kg/STEAK_KG),"half-pound beef steaks",`from beef-herd cattle (Poore and Nemecek)`],
-  [nice(kg/CHOC_KG),"dark chocolate bars",`of 100 g each (Poore and Nemecek)`],
-  [nice(kg/PHONE_KG),"phone charges",`(EPA, 12.4 g CO2 per charge)`],
-  [nice(kg/STREAM_KG),"hours",`of streaming video (IEA, 36 g CO2 per hour)`]
- ].map(c=>`<li><strong>${c[0]}</strong><span>${c[1]} ${c[2]}</span></li>`).join("");
+ $("o_cmp").innerHTML=cmpList([CMP.drive(kg),CMP.homeKwh(kwh),CMP.bulb(kwh,false),CMP.beef(kg),CMP.choc(kg),CMP.phone(kg),CMP.stream(kg),CMP.tree(kg)]);
  const list=COMPARE.map(k=>({k:"c:"+k,name:ci["c:"+k].name,v:ci["c:"+k].v}));
  if(!list.some(x=>x.k===$("loc").value))list.push({k:$("loc").value,name:loc.name,v:loc.v});
  list.sort((a,b)=>a.v-b.v);const mx=Math.max(...list.map(x=>x.v));
