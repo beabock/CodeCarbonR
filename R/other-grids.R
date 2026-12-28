@@ -36,7 +36,7 @@ emissions_on_other_grids <- function(x, countries = c("NOR", "FRA", "SWE", "BRA"
   grids <- grid_intensities()
   own <- totals$country_iso_code
   wanted <- unique(c(countries, if (!is.na(own)) own))
-  unknown <- setdiff(wanted, grids$country_iso_code)
+  unknown <- setdiff(wanted, grids$country_iso_code[!is.na(grids$carbon_intensity)])
   if (length(unknown) > 0) {
     stop(
       "Not in codecarbon's grid data: ", paste(unknown, collapse = ", "),
@@ -59,10 +59,14 @@ grid_intensities <- function() {
   data.frame(
     country_iso_code = names(energy_mix),
     country_name = vapply(energy_mix, function(x) x$country_name, character(1)),
-    carbon_intensity = vapply(energy_mix, function(x) as.numeric(x$carbon_intensity), numeric(1)),
+    carbon_intensity = vapply(energy_mix, intensity_or_na, numeric(1)),
     row.names = NULL,
     stringsAsFactors = FALSE
   )
+}
+
+intensity_or_na <- function(country) {
+  if (is.null(country$carbon_intensity)) NA_real_ else as.numeric(country$carbon_intensity)
 }
 
 #' @export

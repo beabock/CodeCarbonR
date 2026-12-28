@@ -72,9 +72,9 @@ test_that("read_emissions_log explains a wrong file", {
 test_that("emissions_on_other_grids rescales the measured energy", {
   local_mocked_bindings(grid_intensities = function() {
     data.frame(
-      country_iso_code = c("NOR", "USA", "IND"),
-      country_name = c("Norway", "United States", "India"),
-      carbon_intensity = c(28, 384, 670),
+      country_iso_code = c("NOR", "USA", "IND", "ATA"),
+      country_name = c("Norway", "United States", "India", "Antarctica"),
+      carbon_intensity = c(28, 384, 670, NA),
       stringsAsFactors = FALSE
     )
   })
@@ -84,6 +84,8 @@ test_that("emissions_on_other_grids rescales the measured energy", {
   expect_equal(out$this_run, c(FALSE, TRUE, FALSE))
   expect_output(print(out), "United States +384 g/kWh +3.2 g CO2e  \\(this run\\)")
   expect_error(emissions_on_other_grids(fake_run(), countries = "XXX"), "Not in codecarbon's grid data: XXX")
+  expect_error(emissions_on_other_grids(fake_run(), countries = "ATA"), "Not in codecarbon's grid data: ATA")
+  expect_true(is.na(intensity_or_na(list(country_name = "Antarctica"))))
 })
 
 test_that("the chunk hook measures marked chunks", {
