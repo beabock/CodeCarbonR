@@ -7,8 +7,9 @@
 #' same comparisons as on the package website's energy calculator.
 #'
 #' @param x Emissions to compare: a single number, a `carbon_emissions`
-#'   object from [carbon_tracker()], or the result of
-#'   [with_emissions_tracked()].
+#'   object from [carbon_tracker()], the result of
+#'   [with_emissions_tracked()], or an emissions log from
+#'   [read_emissions_log()], whose runs are added up.
 #' @param unit Unit of `x` when it is a number: `"kg"` (the default, which
 #'   is what codecarbon reports), `"g"`, `"mg"` or `"t"` (metric tonnes).
 #'   Tracker output is always in kg, so `unit` is ignored for it.
@@ -72,11 +73,8 @@ compare_emissions <- function(x, unit = c("kg", "g", "mg", "t")) {
 seconds_per_year <- 365 * 24 * 3600
 
 emissions_kg <- function(x, unit) {
-  if (inherits(x, "carbon_emissions_result")) {
-    x <- x$emissions
-  }
-  if (inherits(x, "carbon_emissions")) {
-    return(x$emissions)
+  if (inherits(x, c("carbon_emissions_result", "carbon_emissions", "emissions_log"))) {
+    return(emissions_totals(x)$kg)
   }
   if (!is.numeric(x) || length(x) != 1 || is.na(x) || x < 0) {
     stop("x must be a single non-negative number or tracker output.", call. = FALSE)

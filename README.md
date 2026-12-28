@@ -89,6 +89,22 @@ compare_emissions(0.91, unit = "g")
 Or ask for them up front with `with_emissions_tracked(..., compare = TRUE)`,
 which prints the comparisons under the emissions summary.
 
+To report a result in a paper, `emissions_statement()` writes the sentence
+for you:
+
+```r
+emissions_statement(result)
+#> Running this analysis used 0.012 Wh of electricity and emitted an
+#> estimated 4.3 mg CO2e over 2.1 seconds, based on the average carbon
+#> intensity of the United States electricity grid. Energy use and
+#> emissions were measured with CodeCarbonR 0.2.0 (codecarbon 3.3.0).
+```
+
+`emissions_on_other_grids()` shows what the same run would emit elsewhere,
+`read_emissions_log()` reads every run a tracker has logged, and
+`track_chunk_emissions()` measures chunks in R Markdown and Quarto
+documents.
+
 For longer-running or multi-step tracking, use `carbon_tracker()` directly:
 
 ```r

@@ -8,8 +8,9 @@ compare_emissions(x, unit = c("kg", "g", "mg", "t"))
 }
 \arguments{
 \item{x}{Emissions to compare: a single number, a \code{carbon_emissions}
-object from \code{\link[=carbon_tracker]{carbon_tracker()}}, or the result of
-\code{\link[=with_emissions_tracked]{with_emissions_tracked()}}.}
+object from \code{\link[=carbon_tracker]{carbon_tracker()}}, the result of
+\code{\link[=with_emissions_tracked]{with_emissions_tracked()}}, or an emissions log from
+\code{\link[=read_emissions_log]{read_emissions_log()}}, whose runs are added up.}
 
 \item{unit}{Unit of \code{x} when it is a number: \code{"kg"} (the default, which
 is what codecarbon reports), \code{"g"}, \code{"mg"} or \code{"t"} (metric tonnes).

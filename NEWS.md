@@ -9,6 +9,17 @@
   same everyday comparisons under the emissions summary. Tracker output
   from `$stop()` can show them with `print(x, compare = TRUE)`. Default
   output is unchanged.
+- New `emissions_statement()` writes a sentence for a paper's methods or
+  results: electricity used, estimated emissions, runtime, grid, and the
+  CodeCarbonR and codecarbon versions.
+- New `read_emissions_log()` reads a tracker's `emissions.csv` as a data
+  frame and prints the totals across runs. `compare_emissions()` and
+  `emissions_statement()` accept it.
+- New `emissions_on_other_grids()` shows what a run's measured
+  electricity would emit on other countries' grids.
+- New `track_chunk_emissions()` measures R Markdown and Quarto chunks
+  marked `track_emissions = TRUE` (or every chunk), and
+  `chunk_emissions()` collects the results.
 - The website's energy calculator has a matching box for comparing any
   CO2e amount.
 
