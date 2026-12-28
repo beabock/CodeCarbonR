@@ -12,3 +12,4 @@
 ^pkgdown$
 ^.*\.log$
 ^CRAN-SUBMISSION$
+^man/figures/card\.png$

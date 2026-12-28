@@ -20,4 +20,5 @@ hpc/monsoon/logs/
 docs
 /pkgdown/*
 !/pkgdown/assets/
+!/pkgdown/favicon/
 /*.log
