@@ -5,6 +5,9 @@ come with it. Pick the hardware, the runtime and where it runs. The
 calculator follows codecarbon's estimation method, the same engine
 CodeCarbonR uses, so you can report energy next to accuracy and runtime.
 
+Already have a number, for example from CodeCarbonR? [Compare it to
+everyday things](#compare-a-number).
+
 ## Calculator
 
 Example setups to start from. Change any field.
@@ -64,6 +67,26 @@ CO2 equivalent
 
 National averages from codecarbon's data. Where it runs can matter as
 much as how long it runs.
+
+## Compare an emissions number
+
+Enter any amount of CO2 equivalent to see it next to everyday things.
+Comparisons that would read as a tiny fraction are left out, so the list
+changes with the size of the number.
+
+Emissions, CO2 equivalent
+
+Unitmg g kg tonnes (t)
+
+CodeCarbonR prints emissions in kg, often in scientific notation. You
+can type that as is: 9.1e-4 kg is the same as 0.91 g.
+
+Comparisons that run on electricity use the US average grid from EPA
+(394 g CO2 per kWh). The calculator above uses the grid you pick.
+
+0
+
+g CO2 equivalent
 
 ## How the estimate works
 
@@ -141,9 +164,14 @@ handles longer workflows.
 4.  Uptime Institute Global Data Center Survey 2025: weighted average
     annual PUE of 1.54.
     [uptimeinstitute.com](https://datacenter.uptimeinstitute.com/rs/711-RIA-145/images/2025.Annual.Survey.Report.pdf?version=0)
-5.  US EPA: a typical passenger vehicle emits about 400 g of CO2 per
-    mile.
-    [epa.gov](https://www.epa.gov/greenvehicles/greenhouse-gas-emissions-typical-passenger-vehicle)
+5.  US EPA Greenhouse Gas Equivalencies Calculator, page updated Aug 4,
+    2026: 393 g CO2e per mile for an average gasoline passenger vehicle
+    (22.8 miles per gallon); 8,887 g CO2 per gallon of gasoline burned;
+    12.4 g CO2 per smartphone charged; 4.798 tonnes CO2 for one US
+    home's electricity for a year; 394 g CO2 per kWh of US electricity
+    (eGRID 2022 national average); 60 kg CO2 taken up per year by one
+    urban tree seedling, averaged over its first 10 years.
+    [epa.gov](https://www.epa.gov/energy/ghg-equivalencies-calculator-calculations-and-references)
 6.  US EIA: an average US home used 10,791 kWh of electricity in 2022.
     [eia.gov](https://www.eia.gov/tools/FAQs/faq.php?id=97&t=3)
 7.  Poore, J. and Nemecek, T. (2018). Reducing food's environmental
@@ -153,14 +181,15 @@ handles longer workflows.
     between farms, and beef from dairy herds averages 33.3 kg CO2e. Via
     [Our World in
     Data](https://ourworldindata.org/grapher/ghg-per-kg-poore).
-8.  US EPA Greenhouse Gas Equivalencies Calculator: 12.4 g CO2 per
-    smartphone charged.
-    [epa.gov](https://www.epa.gov/energy/ghg-equivalencies-calculator-calculations-and-references)
-9.  IEA: about 36 g CO2 per hour of streaming video, a 2019 global
+8.  IEA: about 36 g CO2 per hour of streaming video, a 2019 global
     average that depends heavily on device, network and grid.
     [iea.org](https://www.iea.org/commentaries/the-carbon-footprint-of-streaming-video-fact-checking-the-headlines)
-10. The 10 W LED bulb comparison is simple arithmetic for scale, not a
-    sourced figure.
+9.  The 10 W LED bulb comparison is simple arithmetic for scale, not a
+    sourced figure. In the calculator it uses the energy of the run; for
+    an entered number it uses the EPA US grid average above.
+10. Some factors count CO2 only and others CO2 equivalent. At the scale
+    of these comparisons the difference is small, so both are treated
+    alike.
 
 Estimates only. Real draw depends on the workload, cooling and the hour
 of day on the grid.
