@@ -44,3 +44,23 @@ test_that("a live tracker produces a well-formed carbon_emissions object", {
   expect_type(emissions$cpu_tracking, "character")
   expect_true(nzchar(emissions$cpu_tracking))
 })
+
+test_that("printed tracker output says what the estimate leaves out", {
+  fake <- structure(
+    list(emissions = 1e-6, energy_consumed = 2e-5, duration = 5.3, cpu_tracking = "estimated (CPU load x TDP)"),
+    class = "carbon_emissions"
+  )
+  out <- gsub("\\s+", " ", paste(capture.output(print(fake)), collapse = " "))
+  expect_match(out, "Not included:", fixed = TRUE)
+  expect_match(out, "cooling and data center overhead (PUE)", fixed = TRUE)
+  expect_match(out, "emissions from making the hardware", fixed = TRUE)
+
+  fake$pue <- 1.5
+  expect_false(grepl("cooling", paste(capture.output(print(fake)), collapse = " ")))
+})
+
+test_that("not_included drops cooling only when PUE is set above 1", {
+  expect_length(not_included(), 3)
+  expect_length(not_included(1), 3)
+  expect_length(not_included(1.2), 2)
+})

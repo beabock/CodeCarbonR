@@ -19,7 +19,10 @@ wrapped text. Use \code{as.character()} to get the plain string.
 Turns tracker output into a sentence or two that can go straight into
 the methods or results section of a paper: the electricity used, the
 estimated emissions, the runtime, the grid it was measured against, and
-the versions of CodeCarbonR and codecarbon behind the numbers.
+the versions of CodeCarbonR and codecarbon behind the numbers. It ends
+with what the estimate leaves out: cooling and data center overhead
+unless a \code{pue} above 1 was set, disk, network and other peripherals, and
+the emissions from making the hardware.
 }
 \examples{
 run <- structure(

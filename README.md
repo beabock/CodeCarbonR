@@ -63,6 +63,9 @@ result
 #> Energy consumed:  1.15e-05 kWh
 #> Duration:         2.1 s
 #> CPU tracking:     estimated (CPU load x TDP)
+#> Not included:     cooling and data center overhead (PUE); disk, network,
+#>                   displays and other peripherals; emissions from making the
+#>                   hardware
 
 result$result
 #> [1] 50000005000000
@@ -97,7 +100,10 @@ emissions_statement(result)
 #> Running this analysis used 0.012 Wh of electricity and emitted an
 #> estimated 4.3 mg CO2e over 2.1 seconds, based on the average carbon
 #> intensity of the United States electricity grid. Energy use and
-#> emissions were measured with CodeCarbonR 0.2.0 (codecarbon 3.3.0).
+#> emissions were measured with CodeCarbonR 0.2.0 (codecarbon 3.3.0). The
+#> estimate does not include cooling and data center overhead, disk,
+#> network, displays or other peripherals, or emissions from making the
+#> hardware.
 ```
 
 `emissions_on_other_grids()` shows what the same run would emit elsewhere,

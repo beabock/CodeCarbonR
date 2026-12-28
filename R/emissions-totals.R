@@ -11,7 +11,8 @@ emissions_totals <- function(x) {
       country_iso_code = first_value(x$country_iso_code),
       country_name = first_value(x$country_name),
       codecarbon_version = first_value(x$codecarbon_version),
-      cpu_tracking = first_value(x$cpu_tracking)
+      cpu_tracking = first_value(x$cpu_tracking),
+      pue = first_value(x$pue)
     ))
   }
   if (inherits(x, "emissions_log")) {
@@ -23,7 +24,8 @@ emissions_totals <- function(x) {
       country_iso_code = single_value(x$country_iso_code),
       country_name = single_value(x$country_name),
       codecarbon_version = single_value(x$codecarbon_version),
-      cpu_tracking = NA
+      cpu_tracking = NA,
+      pue = single_value(x$pue)
     ))
   }
   stop(

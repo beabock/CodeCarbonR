@@ -34,6 +34,7 @@ test_that("emissions_statement describes a single run", {
   expect_match(text, "United States electricity grid", fixed = TRUE)
   expect_match(text, "(codecarbon 3.3.0)", fixed = TRUE)
   expect_match(text, "CPU power was estimated", fixed = TRUE)
+  expect_match(text, "The estimate does not include cooling and data center overhead, disk, network, displays or other peripherals, or emissions from making the hardware.", fixed = TRUE)
   expect_output(print(emissions_statement(fake_run())), "Running this analysis")
 })
 

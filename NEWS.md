@@ -20,6 +20,11 @@
 - New `track_chunk_emissions()` measures R Markdown and Quarto chunks
   marked `track_emissions = TRUE` (or every chunk), and
   `chunk_emissions()` collects the results.
+- Printed tracker output and `emissions_statement()` now say what the
+  estimate leaves out: cooling and data center overhead (unless a `pue`
+  above 1 is set), disk, network, displays and other peripherals, and the
+  emissions from making the hardware. Tracker output also keeps this in
+  `$not_included`.
 - The website's energy calculator has a matching box for comparing any
   CO2e amount.
 
