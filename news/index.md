@@ -2,6 +2,8 @@
 
 ## CodeCarbonR 0.2.0
 
+- Added Dylan Van Bramer’s ORCID iD to the package and citation
+  metadata.
 - New
   [`compare_emissions()`](https://beabock.github.io/CodeCarbonR/reference/compare_emissions.md)
   puts an amount of CO2e next to everyday things, such as miles driven,
