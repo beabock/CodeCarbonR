@@ -65,7 +65,7 @@ natively.
 ## R CMD check results
 
 0 errors | 0 warnings | 0 notes with `R CMD check --as-cran` on this
-machine (Windows; see `RELEASING.md` for details of this package's
+machine (Windows; see `maintainer/RELEASING.md` for details of this package's
 release process).
 
 `check_win_devel()` (R-devel, Windows) additionally reported 2 NOTEs:

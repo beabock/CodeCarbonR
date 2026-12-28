@@ -1,4 +1,4 @@
-## Contributing
+# Contributing
 
 Contributions are welcome! To get started:
 

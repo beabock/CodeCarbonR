@@ -1,10 +1,9 @@
 # Releasing CodeCarbonR
 
 Checklist for cutting a tagged release, archiving it on Zenodo for a DOI,
-and (optional/stretch) getting it CRAN-ready. Steps that need your own
-login/account action are marked **(you)** -- I can prepare everything else,
-but account creation, OAuth grants, and clicking "publish" on an external
-service are outside what I can do for you.
+and getting it onto CRAN. Steps marked **(you)** need the maintainer's own
+login or account: account creation, OAuth grants, and pressing "publish"
+on an external service.
 
 ## 1. Pre-release checklist
 
@@ -37,7 +36,7 @@ service are outside what I can do for you.
       that hasn't actually been run. Still not validated as of
       2026-08-19; see `hpc/monsoon/README.md` for the Monsoon run plan.
 
-## 2. Tag and create the GitHub release **(you, or ask me to run `gh` for you)**
+## 2. Tag and create the GitHub release **(you)**
 
 ```bash
 git tag -a v0.1.0 -m "v0.1.0"
@@ -57,7 +56,7 @@ worth writing a real paragraph, not just "release", e.g.:
 > I/O, multi-phase tracking) on Windows; see `comparison/coverage_matrix.md`
 > for exact status per case and platform.
 
-## 3. Archive on Zenodo for a DOI **(you -- Zenodo account + GitHub link)**
+## 3. Archive on Zenodo for a DOI **(you: Zenodo account and GitHub link)**
 
 1. Log into [zenodo.org](https://zenodo.org) with your GitHub account
    (or link an existing Zenodo account to GitHub under

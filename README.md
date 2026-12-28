@@ -1,6 +1,7 @@
 # CodeCarbonR
 
 <!-- badges: start -->
+[![CRAN status](https://www.r-pkg.org/badges/version/CodeCarbonR)](https://CRAN.R-project.org/package=CodeCarbonR)
 [![R-CMD-check](https://github.com/beabock/CodeCarbonR/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/beabock/CodeCarbonR/actions/workflows/R-CMD-check.yaml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](https://github.com/beabock/CodeCarbonR/blob/main/LICENSE.md)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.22049425.svg)](https://doi.org/10.5281/zenodo.22049425)
@@ -15,6 +16,23 @@ users can track the energy consumption and estimated carbon emissions of
 their own code in a couple of lines, with the same rigor.
 
 <img src="man/figures/validation-plot.png" alt="Bar chart comparing R and Python wall-clock duration across six paired validation workloads" width="100%" />
+
+## Installation
+
+Install the released version from CRAN:
+
+```r
+install.packages("CodeCarbonR")
+```
+
+`compare_emissions()` and the `compare` option are new in the development
+version. Until they reach CRAN, install the development version from
+GitHub:
+
+```r
+# install.packages("pak")
+pak::pak("beabock/CodeCarbonR")
+```
 
 ## Setup
 
@@ -100,8 +118,8 @@ using codecarbon's method.
 
 The [quickstart vignette](https://beabock.github.io/CodeCarbonR/articles/quickstart.html)
 is a five-minute walkthrough covering setup, tracking a block of code, and
-reading the result. See `comparison/coverage_matrix.md` in the repository
-for what's been validated against codecarbon directly, on which platforms.
+reading the result. See [`comparison/coverage_matrix.md`](https://github.com/beabock/CodeCarbonR/blob/main/comparison/coverage_matrix.md)
+in the repository for what's been validated against codecarbon directly, on which platforms.
 
 ## Citation
 

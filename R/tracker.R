@@ -49,7 +49,7 @@ CarbonTracker <- R6::R6Class(
 #' Each tracker instance supports one `$start()`/`$stop()` cycle. Calling
 #' `$start()` again after `$stop()` on the same instance does not restart
 #' measurement, because codecarbon's underlying tracker never resets its
-#' internal clock -- but exactly what the next `$stop()` returns depends on
+#' internal clock. Exactly what the next `$stop()` returns depends on
 #' the installed codecarbon version: codecarbon 2.x returns the first
 #' cycle's emissions/energy figures again, frozen; codecarbon 3.x instead
 #' keeps accumulating energy from the original start, so the second

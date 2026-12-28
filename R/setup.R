@@ -6,29 +6,28 @@
 #' [with_emissions_tracked()]. Nothing is installed without confirmation, and
 #' the function refuses to run outside an interactive session.
 #'
-#' Installs codecarbon `>= 2.2.2` -- a floor, not an exact pin. That's the
-#' oldest version this package has actually been validated against (see
+#' Installs codecarbon `>= 2.2.2`. That is a floor, not an exact pin: it's
+#' the oldest version this package has been validated against (see
 #' `comparison/coverage_matrix.md` and `NEWS.md` for exactly which versions
 #' were validated, and where); newer codecarbon releases are expected and
 #' welcome, since they bring updated carbon-intensity data along with
 #' whatever bug fixes landed upstream. codecarbon's behavior has changed
 #' between versions before (see [carbon_tracker()]'s docs on tracker
 #' restart), so if something about CodeCarbonR's output looks different
-#' after a codecarbon upgrade, that's the first thing to check. Keep the
-#' floor here in sync with DESCRIPTION's `SystemRequirements` field if it
-#' changes.
+#' after a codecarbon upgrade, that's the first thing to check.
 #'
 #' @param force Reinstall codecarbon even if it's already available.
 #' @return Invisibly, `TRUE` if codecarbon is ready to use after the call,
 #'   `FALSE` if setup was cancelled.
 #' @examples
 #' \dontrun{
-#' # Installs software and prompts for confirmation, so this never runs
-#' # under R CMD check (or any other non-interactive session) -- call it
-#' # once, by hand, from an interactive R console.
+#' # Installs software after asking you to confirm, so run it once by hand
+#' # from an interactive R console.
 #' setup_carbon_tracker()
 #' }
 #' @export
+# Keep the codecarbon floor below in sync with DESCRIPTION's
+# SystemRequirements field.
 setup_carbon_tracker <- function(force = FALSE) {
   if (!force && carbon_tracker_ready()) {
     message("codecarbon is already installed.")
@@ -77,12 +76,8 @@ setup_carbon_tracker <- function(force = FALSE) {
 #'   when no Python interpreter can be found at all).
 #' @examples
 #' \donttest{
-#' # Not \dontrun{} -- this genuinely works, it's just slow: on a machine
-#' # with no Python configured (e.g. a fresh CRAN check environment),
-#' # reticulate's interpreter discovery alone can take >10s before this
-#' # returns FALSE. \donttest{} keeps it out of the default check timing
-#' # while still letting CRAN's extended checks and interactive users
-#' # verify it actually runs.
+#' # On a machine with no Python set up, this can take several seconds
+#' # before it returns FALSE.
 #' carbon_tracker_ready()
 #' }
 #' @export
