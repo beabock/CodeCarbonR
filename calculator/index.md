@@ -8,6 +8,11 @@ CodeCarbonR uses, so you can report energy next to accuracy and runtime.
 Already have a number, for example from CodeCarbonR? [Compare it to
 everyday things](#compare-a-number).
 
+**Best used to compare.** These numbers are estimates. They are most
+useful for comparing models or setups on the same task, such as two
+models with similar accuracy, rather than as an exact footprint on their
+own.
+
 ## Calculator
 
 Example setups to start from. Change any field.
@@ -72,7 +77,9 @@ much as how long it runs.
 
 Enter any amount of CO2 equivalent to see it next to everyday things.
 Comparisons that would read as a tiny fraction are left out, so the list
-changes with the size of the number.
+changes with the size of the number. They give a sense of scale, but a
+footprint means the most next to another model's footprint on the same
+task.
 
 Emissions, CO2 equivalent
 
